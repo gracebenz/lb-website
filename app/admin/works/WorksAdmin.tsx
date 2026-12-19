@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import type { Work } from "@/lib/works";
 
 type Props = { initialWorks: Work[] };
@@ -18,6 +18,9 @@ export default function WorksAdmin({ initialWorks }: Props) {
   const [saving, setSaving] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const editFileInputRef = useRef<HTMLInputElement>(null);
+  const [orderDirty, setOrderDirty] = useState(false);
+  const [orderStatus, setOrderStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [orderError, setOrderError] = useState("");
   const dragItem = useRef<number | null>(null);
   const dragOver = useRef<number | null>(null);
 
@@ -52,8 +55,10 @@ export default function WorksAdmin({ initialWorks }: Props) {
       setForm(emptyForm);
       setPdfFile(null);
       setAdding(false);
-      const res = await fetch("/api/admin/works/list");
-      setWorks(await res.json());
+      const res = await fetch("/api/admin/works/list", { cache: "no-store" });
+      const fresh: Work[] = await res.json();
+      // Keep any unsaved order on screen and add the new work at the end.
+      setWorks((prev) => [...prev, ...fresh.filter((f) => !prev.some((p) => p.id === f.id))]);
     } finally {
       setSaving(false);
     }
@@ -83,20 +88,57 @@ export default function WorksAdmin({ initialWorks }: Props) {
     }
   }
 
-  async function handleDrop() {
+  // Dragging only changes the order on this screen. Nothing is saved until "Save changes" is clicked.
+  function handleDrop() {
     if (dragItem.current === null || dragOver.current === null) return;
+    if (dragItem.current === dragOver.current) {
+      dragItem.current = null;
+      dragOver.current = null;
+      return;
+    }
     const reordered = [...works];
     const [moved] = reordered.splice(dragItem.current, 1);
     reordered.splice(dragOver.current, 0, moved);
     setWorks(reordered);
     dragItem.current = null;
     dragOver.current = null;
-    await fetch("/api/admin/works/reorder", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ids: reordered.map((w) => w.id) }),
-    });
+    setOrderDirty(true);
+    setOrderStatus("idle");
   }
+
+  async function saveOrder() {
+    setOrderStatus("saving");
+    setOrderError("");
+    try {
+      const res = await fetch("/api/admin/works/reorder", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: works.map((x) => x.id) }),
+      });
+      const data = await res.json().catch(() => ({ ok: false, error: "Unexpected response from server" }));
+      if (!res.ok || !data.ok) throw new Error(data.error || "Save failed");
+      setOrderDirty(false);
+      setOrderStatus("saved");
+    } catch (err) {
+      setOrderStatus("error");
+      setOrderError(err instanceof Error ? err.message : "Save failed");
+    }
+  }
+
+  async function discardOrder() {
+    const res = await fetch("/api/admin/works/list", { cache: "no-store" });
+    setWorks(await res.json());
+    setOrderDirty(false);
+    setOrderStatus("idle");
+  }
+
+  // Warn before leaving the page with an unsaved order.
+  useEffect(() => {
+    if (!orderDirty) return;
+    const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [orderDirty]);
 
   const fieldClass = "border px-3 py-2 text-sm outline-none w-full";
   const fieldStyle = { borderColor: "var(--rule)", background: "transparent", color: "var(--ink)", fontFamily: "var(--font-body)" };
@@ -189,9 +231,43 @@ export default function WorksAdmin({ initialWorks }: Props) {
       {/* Works list */}
       <div className="flex flex-col gap-2">
         {works.length > 0 && (
-          <p className="text-xs tracking-widest uppercase mb-1" style={{ color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}>
-            Drag to reorder
+          <>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
+          <p className="text-xs tracking-widest uppercase" style={{ color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}>
+            {orderDirty ? "Order changed — not saved yet" : "Drag to reorder"}
           </p>
+          <div className="flex items-center gap-3">
+            {orderStatus === "saved" && !orderDirty && (
+              <span className="text-xs uppercase tracking-widest" style={{ color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}>Saved ✓</span>
+            )}
+            {orderDirty && (
+              <button
+                type="button"
+                onClick={discardOrder}
+                disabled={orderStatus === "saving"}
+                className="px-4 py-2 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70 disabled:opacity-40"
+                style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}
+              >
+                Undo
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={saveOrder}
+              disabled={!orderDirty || orderStatus === "saving"}
+              className="px-4 py-2 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40"
+              style={{ background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" }}
+            >
+              {orderStatus === "saving" ? "Saving..." : "Save changes"}
+            </button>
+          </div>
+        </div>
+        {orderStatus === "error" && (
+          <p className="text-xs" style={{ color: "#e53e3e", fontFamily: "var(--font-body)" }}>
+            Couldn&apos;t save the new order: {orderError}. Your changes are still on screen — try again.
+          </p>
+        )}
+          </>
         )}
         {works.map((work, i) => (
           <div
