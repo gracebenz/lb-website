@@ -5,7 +5,7 @@ import { RESUME_URL, LINKEDIN_URL } from "./links";
 // and two large links to the Written Works and Visual Projects pages.
 const sections = [
   { href: "/works", title: "Written Works", blurb: "Essays, research & policy papers" },
-  { href: "/projects", title: "Visual Projects", blurb: "Presentations, explainers & design" },
+  { href: "/projects", title: "Visual Projects", blurb: "Presentations & visual work" },
 ];
 
 export default function Home() {

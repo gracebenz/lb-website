@@ -12,7 +12,7 @@ export default async function ProjectsPage() {
   const canvaProjects = await loadCanvaProjects();
   return (
     <>
-      <PageHeading title="Visual Projects" subtitle="Presentations, explainers & design" />
+      <PageHeading title="Visual Projects" subtitle="Presentations & visual work" />
       <CanvaGrid canvaProjects={canvaProjects} />
     </>
   );
