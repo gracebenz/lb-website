@@ -10,6 +10,12 @@ const emptyForm = { title: "", href: "", subtitle: "", author: "", venue: "", da
 export default function CanvaAdmin({ initialProjects }: Props) {
   const [projects, setProjects] = useState(initialProjects);
   const [form, setForm] = useState(emptyForm);
+  const [adding, setAdding] = useState(false);
+  const [pdfFile, setPdfFile] = useState<File | null>(null);
+  const [editPdfFile, setEditPdfFile] = useState<File | null>(null);
+  const [formError, setFormError] = useState("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const editFileInputRef = useRef<HTMLInputElement>(null);
   const [editId, setEditId] = useState<string | null>(null);
   const [editForm, setEditForm] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
@@ -19,20 +25,58 @@ export default function CanvaAdmin({ initialProjects }: Props) {
   const dragItem = useRef<number | null>(null);
   const dragOver = useRef<number | null>(null);
 
+  async function uploadPdf(file: File): Promise<string> {
+    const fd = new FormData();
+    fd.append("file", file);
+    const res = await fetch("/api/admin/pdfs/upload", { method: "POST", body: fd });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "PDF upload failed");
+    return data.url;
+  }
+
+  function handleFileSelect(file: File) {
+    setPdfFile(file);
+    if (!form.title) {
+      const name = file.name.replace(/\.pdf$/i, "").replace(/[-_]/g, " ");
+      setForm((f) => ({ ...f, title: name }));
+    }
+  }
+
+  function cancelAdd() {
+    setAdding(false);
+    setForm(emptyForm);
+    setPdfFile(null);
+    setFormError("");
+  }
+
   async function handleAdd(e: React.FormEvent) {
     e.preventDefault();
+    setFormError("");
+    if (!pdfFile && !form.href.trim()) {
+      setFormError("Upload a PDF or paste a URL.");
+      return;
+    }
     setSaving(true);
-    await fetch("/api/admin/canva", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-    setForm(emptyForm);
-    const res = await fetch("/api/admin/canva/list", { cache: "no-store" });
-    const fresh: CanvaProject[] = await res.json();
-    // Keep any unsaved order on screen and add the new project at the end.
-    setProjects((prev) => [...prev, ...fresh.filter((f) => !prev.some((p) => p.id === f.id))]);
-    setSaving(false);
+    try {
+      let href = form.href.trim();
+      if (pdfFile) href = await uploadPdf(pdfFile);
+      const res = await fetch("/api/admin/canva", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, href }),
+      });
+      const data = await res.json().catch(() => ({ ok: false }));
+      if (!res.ok || !data.ok) throw new Error(data.error || "Couldn't save");
+      const list = await fetch("/api/admin/canva/list", { cache: "no-store" });
+      const fresh: CanvaProject[] = await list.json();
+      // Keep any unsaved order on screen and add the new project at the end.
+      setProjects((prev) => [...prev, ...fresh.filter((f) => !prev.some((p) => p.id === f.id))]);
+      cancelAdd();
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : "Couldn't save");
+    } finally {
+      setSaving(false);
+    }
   }
 
   async function handleDelete(id: string) {
@@ -43,14 +87,24 @@ export default function CanvaAdmin({ initialProjects }: Props) {
 
   async function handleEdit(id: string) {
     setSaving(true);
-    await fetch(`/api/admin/canva/${id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(editForm),
-    });
-    setProjects((p) => p.map((x) => (x.id === id ? { ...x, ...editForm } : x)));
-    setEditId(null);
-    setSaving(false);
+    try {
+      let href = editForm.href;
+      if (editPdfFile) href = await uploadPdf(editPdfFile);
+      const res = await fetch(`/api/admin/canva/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...editForm, href }),
+      });
+      const data = await res.json().catch(() => ({ ok: false }));
+      if (!res.ok || !data.ok) throw new Error(data.error || "Couldn't save");
+      setProjects((p) => p.map((x) => (x.id === id ? { ...x, ...editForm, href } : x)));
+      setEditId(null);
+      setEditPdfFile(null);
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Couldn't save");
+    } finally {
+      setSaving(false);
+    }
   }
 
   // Dragging only changes the order on this screen. Nothing is saved until "Save changes" is clicked.
@@ -109,26 +163,76 @@ export default function CanvaAdmin({ initialProjects }: Props) {
   const fieldStyle = { borderColor: "var(--rule)", background: "transparent", color: "var(--ink)", fontFamily: "var(--font-body)" };
 
   return (
-    <div className="max-w-3xl mx-auto flex flex-col gap-10">
-      <h1 className="text-2xl font-bold uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
-        Visual Projects
-      </h1>
+    <div className="max-w-3xl mx-auto flex flex-col gap-8">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
+          Visual Projects
+        </h1>
+        {!adding && (
+          <button onClick={() => setAdding(true)} className="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40" style={{ background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" }}>
+            + Add Visual Project
+          </button>
+        )}
+      </div>
 
-      <form onSubmit={handleAdd} className="flex flex-col gap-3 border p-6" style={{ borderColor: "var(--rule)" }}>
-        <p className="text-xs tracking-widest uppercase mb-2" style={{ color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}>Add Visual Project</p>
-        <input required placeholder="Title" className={fieldClass} style={fieldStyle} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-        <input required placeholder="URL" className={fieldClass} style={fieldStyle} value={form.href} onChange={(e) => setForm({ ...form, href: e.target.value })} />
-        <input placeholder="Subtitle (optional)" className={fieldClass} style={fieldStyle} value={form.subtitle} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} />
-        <div className="grid grid-cols-2 gap-3">
-          <input placeholder="Author (optional)" className={fieldClass} style={fieldStyle} value={form.author} onChange={(e) => setForm({ ...form, author: e.target.value })} />
-          <input placeholder="Venue / class (optional)" className={fieldClass} style={fieldStyle} value={form.venue} onChange={(e) => setForm({ ...form, venue: e.target.value })} />
-        </div>
-        <input placeholder="Date (optional, e.g. May 2025)" className={fieldClass} style={fieldStyle} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
-        <textarea placeholder="Description (optional)" rows={3} className={fieldClass} style={fieldStyle} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-        <button type="submit" disabled={saving} className="self-start px-5 py-2 text-xs font-medium uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40" style={{ background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" }}>
-          {saving ? "Saving..." : "Add Visual Project"}
-        </button>
-      </form>
+      {/* Add form — only shown after clicking "+ Add Visual Project" */}
+      {adding && (
+        <form onSubmit={handleAdd} className="flex flex-col gap-4 border p-6" style={{ borderColor: "var(--rule)" }}>
+          <p className="text-xs tracking-widest uppercase font-semibold" style={{ color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}>
+            New Visual Project
+          </p>
+
+          {/* PDF upload */}
+          <div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/pdf"
+              className="hidden"
+              onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFileSelect(f); }}
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70 flex items-center gap-2"
+              style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}
+            >
+              <span>↑</span>
+              {pdfFile ? pdfFile.name : "Upload PDF"}
+            </button>
+            {pdfFile && (
+              <p className="text-xs mt-1" style={{ color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}>
+                ✓ {pdfFile.name}
+              </p>
+            )}
+          </div>
+          <input placeholder="Or paste a URL instead of uploading a PDF" className={fieldClass} style={fieldStyle} value={form.href} onChange={(e) => setForm({ ...form, href: e.target.value })} />
+
+          <div className="h-px" style={{ background: "var(--rule)" }} />
+
+          <input required placeholder="Title" className={fieldClass} style={fieldStyle} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+          <input placeholder="Subtitle (optional)" className={fieldClass} style={fieldStyle} value={form.subtitle} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} />
+          <div className="grid grid-cols-2 gap-3">
+            <input placeholder="Author (optional)" className={fieldClass} style={fieldStyle} value={form.author} onChange={(e) => setForm({ ...form, author: e.target.value })} />
+            <input placeholder="Venue / class (optional)" className={fieldClass} style={fieldStyle} value={form.venue} onChange={(e) => setForm({ ...form, venue: e.target.value })} />
+          </div>
+          <input placeholder="Date (optional, e.g. May 2025)" className={fieldClass} style={fieldStyle} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
+          <textarea placeholder="Description (optional)" rows={3} className={fieldClass} style={fieldStyle} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+
+          {formError && (
+            <p className="text-xs" style={{ color: "#e53e3e", fontFamily: "var(--font-body)" }}>{formError}</p>
+          )}
+
+          <div className="flex gap-3 pt-2">
+            <button type="submit" disabled={saving || !form.title} className="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40" style={{ background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" }}>
+              {saving ? "Saving..." : "Save Visual Project"}
+            </button>
+            <button type="button" onClick={cancelAdd} className="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70" style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}>
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
 
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
@@ -179,8 +283,27 @@ export default function CanvaAdmin({ initialProjects }: Props) {
           >
             {editId === project.id ? (
               <div className="flex flex-col gap-2">
+                <div>
+                  <input
+                    ref={editFileInputRef}
+                    type="file"
+                    accept="application/pdf"
+                    className="hidden"
+                    onChange={(e) => setEditPdfFile(e.target.files?.[0] ?? null)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => editFileInputRef.current?.click()}
+                    className="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70 flex items-center gap-2"
+                    style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}
+                  >
+                    <span>↑</span>
+                    {editPdfFile ? editPdfFile.name : "Replace with PDF"}
+                  </button>
+                </div>
+                <input placeholder="Or paste a URL" className={fieldClass} style={fieldStyle} value={editForm.href} onChange={(e) => setEditForm({ ...editForm, href: e.target.value })} />
+                <div className="h-px my-1" style={{ background: "var(--rule)" }} />
                 <input placeholder="Title" className={fieldClass} style={fieldStyle} value={editForm.title} onChange={(e) => setEditForm({ ...editForm, title: e.target.value })} />
-                <input placeholder="URL" className={fieldClass} style={fieldStyle} value={editForm.href} onChange={(e) => setEditForm({ ...editForm, href: e.target.value })} />
                 <input placeholder="Subtitle" className={fieldClass} style={fieldStyle} value={editForm.subtitle} onChange={(e) => setEditForm({ ...editForm, subtitle: e.target.value })} />
                 <div className="grid grid-cols-2 gap-3">
                   <input placeholder="Author" className={fieldClass} style={fieldStyle} value={editForm.author} onChange={(e) => setEditForm({ ...editForm, author: e.target.value })} />
@@ -190,7 +313,7 @@ export default function CanvaAdmin({ initialProjects }: Props) {
                 <textarea placeholder="Description" rows={3} className={fieldClass} style={fieldStyle} value={editForm.description} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} />
                 <div className="flex gap-3 mt-1">
                   <button onClick={() => handleEdit(project.id)} disabled={saving} className="text-xs uppercase tracking-widest px-4 py-1.5 hover:opacity-70 disabled:opacity-40" style={{ background: "var(--d-gold)", color: "var(--coffee-bean)" }}>Save</button>
-                  <button onClick={() => setEditId(null)} className="text-xs uppercase tracking-widest px-4 py-1.5 hover:opacity-70" style={{ border: "1px solid var(--rule)" }}>Cancel</button>
+                  <button onClick={() => { setEditId(null); setEditPdfFile(null); }} className="text-xs uppercase tracking-widest px-4 py-1.5 hover:opacity-70" style={{ border: "1px solid var(--rule)" }}>Cancel</button>
                 </div>
               </div>
             ) : (

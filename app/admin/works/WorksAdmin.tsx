@@ -205,7 +205,7 @@ export default function WorksAdmin({ initialWorks }: Props) {
           </div>
           <input placeholder="Date (optional, e.g. May 2025)" className={fieldClass} style={fieldStyle} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
           <textarea placeholder="Description (optional)" rows={3} className={fieldClass} style={fieldStyle} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-          <input placeholder="Or paste a link instead of uploading PDF" className={fieldClass} style={fieldStyle} value={form.href} onChange={(e) => setForm({ ...form, href: e.target.value })} />
+          <input placeholder="Or paste a URL instead of uploading a PDF" className={fieldClass} style={fieldStyle} value={form.href} onChange={(e) => setForm({ ...form, href: e.target.value })} />
 
           <div className="flex gap-3 pt-2">
             <button
@@ -297,7 +297,7 @@ export default function WorksAdmin({ initialWorks }: Props) {
                     style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}
                   >
                     <span>↑</span>
-                    {editPdfFile ? editPdfFile.name : "Replace PDF"}
+                    {editPdfFile ? editPdfFile.name : "Replace with PDF"}
                   </button>
                 </div>
                 <div className="h-px" style={{ background: "var(--rule)" }} />
@@ -309,7 +309,7 @@ export default function WorksAdmin({ initialWorks }: Props) {
                 </div>
                 <input placeholder="Date" className={fieldClass} style={fieldStyle} value={editForm.date} onChange={(e) => setEditForm({ ...editForm, date: e.target.value })} />
                 <textarea placeholder="Description" rows={3} className={fieldClass} style={fieldStyle} value={editForm.description} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} />
-                <input placeholder="Link URL" className={fieldClass} style={fieldStyle} value={editForm.href} onChange={(e) => setEditForm({ ...editForm, href: e.target.value })} />
+                <input placeholder="Or paste a URL" className={fieldClass} style={fieldStyle} value={editForm.href} onChange={(e) => setEditForm({ ...editForm, href: e.target.value })} />
                 <div className="flex gap-3">
                   <button onClick={() => handleEdit(work.id)} disabled={saving} className={btnPrimary} style={btnPrimaryStyle}>
                     {saving ? "Saving..." : "Save"}
