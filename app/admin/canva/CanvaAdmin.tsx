@@ -36,7 +36,7 @@ export default function CanvaAdmin({ initialProjects }: Props) {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm("Delete this project?")) return;
+    if (!confirm("Delete this visual project?")) return;
     await fetch(`/api/admin/canva/${id}`, { method: "DELETE" });
     setProjects((p) => p.filter((x) => x.id !== id));
   }
@@ -111,13 +111,13 @@ export default function CanvaAdmin({ initialProjects }: Props) {
   return (
     <div className="max-w-3xl mx-auto flex flex-col gap-10">
       <h1 className="text-2xl font-bold uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
-        Canva Projects
+        Visual Projects
       </h1>
 
       <form onSubmit={handleAdd} className="flex flex-col gap-3 border p-6" style={{ borderColor: "var(--rule)" }}>
-        <p className="text-xs tracking-widest uppercase mb-2" style={{ color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}>Add Project</p>
+        <p className="text-xs tracking-widest uppercase mb-2" style={{ color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}>Add Visual Project</p>
         <input required placeholder="Title" className={fieldClass} style={fieldStyle} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-        <input required placeholder="Canva URL" className={fieldClass} style={fieldStyle} value={form.href} onChange={(e) => setForm({ ...form, href: e.target.value })} />
+        <input required placeholder="URL" className={fieldClass} style={fieldStyle} value={form.href} onChange={(e) => setForm({ ...form, href: e.target.value })} />
         <input placeholder="Subtitle (optional)" className={fieldClass} style={fieldStyle} value={form.subtitle} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} />
         <div className="grid grid-cols-2 gap-3">
           <input placeholder="Author (optional)" className={fieldClass} style={fieldStyle} value={form.author} onChange={(e) => setForm({ ...form, author: e.target.value })} />
@@ -126,7 +126,7 @@ export default function CanvaAdmin({ initialProjects }: Props) {
         <input placeholder="Date (optional, e.g. May 2025)" className={fieldClass} style={fieldStyle} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
         <textarea placeholder="Description (optional)" rows={3} className={fieldClass} style={fieldStyle} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
         <button type="submit" disabled={saving} className="self-start px-5 py-2 text-xs font-medium uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40" style={{ background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" }}>
-          {saving ? "Saving..." : "Add"}
+          {saving ? "Saving..." : "Add Visual Project"}
         </button>
       </form>
 
@@ -180,7 +180,7 @@ export default function CanvaAdmin({ initialProjects }: Props) {
             {editId === project.id ? (
               <div className="flex flex-col gap-2">
                 <input placeholder="Title" className={fieldClass} style={fieldStyle} value={editForm.title} onChange={(e) => setEditForm({ ...editForm, title: e.target.value })} />
-                <input placeholder="Canva URL" className={fieldClass} style={fieldStyle} value={editForm.href} onChange={(e) => setEditForm({ ...editForm, href: e.target.value })} />
+                <input placeholder="URL" className={fieldClass} style={fieldStyle} value={editForm.href} onChange={(e) => setEditForm({ ...editForm, href: e.target.value })} />
                 <input placeholder="Subtitle" className={fieldClass} style={fieldStyle} value={editForm.subtitle} onChange={(e) => setEditForm({ ...editForm, subtitle: e.target.value })} />
                 <div className="grid grid-cols-2 gap-3">
                   <input placeholder="Author" className={fieldClass} style={fieldStyle} value={editForm.author} onChange={(e) => setEditForm({ ...editForm, author: e.target.value })} />

@@ -67,7 +67,7 @@ export function WorksList({ works }: { works: Work[] }) {
   );
 }
 
-// The grid of Canva projects (used on /projects).
+// The grid of visual projects (used on /projects).
 export function CanvaGrid({ canvaProjects }: { canvaProjects: CanvaProject[] }) {
   return (
     <div className="px-6 md:px-12 py-10 md:py-14">

@@ -65,7 +65,7 @@ export default function WorksAdmin({ initialWorks }: Props) {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm("Delete this work?")) return;
+    if (!confirm("Delete this written work?")) return;
     await fetch(`/api/admin/works/${id}`, { method: "DELETE" });
     setWorks((w) => w.filter((x) => x.id !== id));
   }
@@ -150,7 +150,7 @@ export default function WorksAdmin({ initialWorks }: Props) {
     <div className="max-w-3xl mx-auto flex flex-col gap-8">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
-          Works
+          Written Works
         </h1>
         {!adding && (
           <button
@@ -158,7 +158,7 @@ export default function WorksAdmin({ initialWorks }: Props) {
             className={btnPrimary}
             style={btnPrimaryStyle}
           >
-            + Add Work
+            + Add Written Work
           </button>
         )}
       </div>
@@ -167,7 +167,7 @@ export default function WorksAdmin({ initialWorks }: Props) {
       {adding && (
         <form onSubmit={handleAdd} className="flex flex-col gap-4 border p-6" style={{ borderColor: "var(--rule)" }}>
           <p className="text-xs tracking-widest uppercase font-semibold" style={{ color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}>
-            New Work
+            New Written Work
           </p>
 
           {/* PDF upload — prominent */}
@@ -214,7 +214,7 @@ export default function WorksAdmin({ initialWorks }: Props) {
               className={btnPrimary}
               style={btnPrimaryStyle}
             >
-              {saving ? "Saving..." : "Save Work"}
+              {saving ? "Saving..." : "Save Written Work"}
             </button>
             <button
               type="button"

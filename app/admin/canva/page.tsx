@@ -1,10 +1,6 @@
-import { getCanvaProjects } from "@/lib/canva";
-import CanvaAdmin from "./CanvaAdmin";
+import { redirect } from "next/navigation";
 
-// Always load the latest content from the database instead of a copy frozen at deploy time.
-export const dynamic = "force-dynamic";
-
-export default async function CanvaPage() {
-  const projects = await getCanvaProjects();
-  return <CanvaAdmin initialProjects={projects} />;
+// Old address: the Visual Projects admin page now lives at /admin/projects.
+export default function OldCanvaAdminPage() {
+  redirect("/admin/projects");
 }

@@ -10,8 +10,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <span className="text-xs tracking-widest uppercase font-medium" style={{ color: "var(--ink-mid)" }}>
           Admin
         </span>
-        <Link href="/admin/works" className="text-xs tracking-widest uppercase hover:opacity-70">Works</Link>
-        <Link href="/admin/canva" className="text-xs tracking-widest uppercase hover:opacity-70">Canva Projects</Link>
+        <Link href="/admin/works" className="text-xs tracking-widest uppercase hover:opacity-70">Written Works</Link>
+        <Link href="/admin/projects" className="text-xs tracking-widest uppercase hover:opacity-70">Visual Projects</Link>
         <form action="/api/admin/logout" method="POST" className="ml-auto">
           <button
             type="submit"
