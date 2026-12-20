@@ -317,9 +317,13 @@ export default function CanvaAdmin({ initialProjects }: Props) {
                 </div>
               </div>
             ) : (
-              <div className="flex items-center justify-between gap-4">
-                <p className="font-semibold text-sm">{project.title}</p>
-                <div className="flex gap-3 shrink-0">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="font-semibold text-sm">{project.title || <span style={{ color: "var(--ink-mid)" }}>Untitled</span>}</p>
+                  {project.subtitle && <p className="text-xs mt-0.5" style={{ color: "var(--ink-mid)" }}>{project.subtitle}</p>}
+                  <p className="text-xs mt-1" style={{ color: "var(--ink-mid)" }}>{[project.venue, project.date].filter(Boolean).join(" · ")}</p>
+                </div>
+                <div className="flex gap-4 shrink-0">
                   <button onClick={() => { setEditId(project.id); setEditForm({ title: project.title, href: project.href, subtitle: project.subtitle ?? "", author: project.author ?? "", venue: project.venue ?? "", date: project.date ?? "", description: project.description ?? "" }); }} className="text-xs uppercase tracking-widest hover:opacity-70">Edit</button>
                   <button onClick={() => handleDelete(project.id)} className="text-xs uppercase tracking-widest hover:opacity-70" style={{ color: "#e53e3e" }}>Delete</button>
                 </div>
