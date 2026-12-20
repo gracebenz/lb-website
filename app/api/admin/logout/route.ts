@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
+import { ADMIN_COOKIE } from "@/lib/admin-auth";
 
-export async function POST() {
-  const response = NextResponse.redirect(
-    new URL("/admin/logged-out", process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000")
-  );
-  response.cookies.delete("lb-admin");
+export async function POST(request: Request) {
+  // Redirect relative to the site the request came from.
+  const response = NextResponse.redirect(new URL("/admin/logged-out", request.url), 303);
+  response.cookies.delete(ADMIN_COOKIE);
   return response;
 }
