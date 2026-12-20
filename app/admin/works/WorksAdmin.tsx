@@ -16,6 +16,7 @@ export default function WorksAdmin({ initialWorks }: Props) {
   const [editForm, setEditForm] = useState(emptyForm);
   const [editPdfFile, setEditPdfFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const editFileInputRef = useRef<HTMLInputElement>(null);
   const [orderDirty, setOrderDirty] = useState(false);
@@ -43,15 +44,22 @@ export default function WorksAdmin({ initialWorks }: Props) {
 
   async function handleAdd(e: React.FormEvent) {
     e.preventDefault();
+    setFormError("");
+    if (!pdfFile && !form.href.trim()) {
+      setFormError("Upload a PDF or paste a URL.");
+      return;
+    }
     setSaving(true);
     try {
-      let href = form.href;
+      let href = form.href.trim();
       if (pdfFile) href = await uploadPdf(pdfFile);
-      await fetch("/api/admin/works", {
+      const saveRes = await fetch("/api/admin/works", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, href }),
       });
+      const saved = await saveRes.json().catch(() => ({ ok: false }));
+      if (!saveRes.ok || !saved.ok) throw new Error(saved.error || "Couldn't save");
       setForm(emptyForm);
       setPdfFile(null);
       setAdding(false);
@@ -59,6 +67,8 @@ export default function WorksAdmin({ initialWorks }: Props) {
       const fresh: Work[] = await res.json();
       // Keep any unsaved order on screen and add the new work at the end.
       setWorks((prev) => [...prev, ...fresh.filter((f) => !prev.some((p) => p.id === f.id))]);
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : "Couldn't save");
     } finally {
       setSaving(false);
     }
@@ -194,10 +204,11 @@ export default function WorksAdmin({ initialWorks }: Props) {
               </p>
             )}
           </div>
+          <input placeholder="Or paste a URL instead of uploading a PDF" className={fieldClass} style={fieldStyle} value={form.href} onChange={(e) => setForm({ ...form, href: e.target.value })} />
 
           <div className="h-px" style={{ background: "var(--rule)" }} />
 
-          <input placeholder="Title" className={fieldClass} style={fieldStyle} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+          <input required placeholder="Title" className={fieldClass} style={fieldStyle} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
           <input placeholder="Subtitle (optional)" className={fieldClass} style={fieldStyle} value={form.subtitle} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} />
           <div className="grid grid-cols-2 gap-3">
             <input placeholder="Author (optional)" className={fieldClass} style={fieldStyle} value={form.author} onChange={(e) => setForm({ ...form, author: e.target.value })} />
@@ -205,12 +216,15 @@ export default function WorksAdmin({ initialWorks }: Props) {
           </div>
           <input placeholder="Date (optional, e.g. May 2025)" className={fieldClass} style={fieldStyle} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
           <textarea placeholder="Description (optional)" rows={3} className={fieldClass} style={fieldStyle} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-          <input placeholder="Or paste a URL instead of uploading a PDF" className={fieldClass} style={fieldStyle} value={form.href} onChange={(e) => setForm({ ...form, href: e.target.value })} />
+
+          {formError && (
+            <p className="text-xs" style={{ color: "#e53e3e", fontFamily: "var(--font-body)" }}>{formError}</p>
+          )}
 
           <div className="flex gap-3 pt-2">
             <button
               type="submit"
-              disabled={saving || (!form.title && !pdfFile)}
+              disabled={saving || !form.title}
               className={btnPrimary}
               style={btnPrimaryStyle}
             >
@@ -218,7 +232,7 @@ export default function WorksAdmin({ initialWorks }: Props) {
             </button>
             <button
               type="button"
-              onClick={() => { setAdding(false); setForm(emptyForm); setPdfFile(null); }}
+              onClick={() => { setAdding(false); setForm(emptyForm); setPdfFile(null); setFormError(""); }}
               className={btnSecondary}
               style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}
             >
@@ -300,6 +314,7 @@ export default function WorksAdmin({ initialWorks }: Props) {
                     {editPdfFile ? editPdfFile.name : "Replace with PDF"}
                   </button>
                 </div>
+                <input placeholder="Or paste a URL" className={fieldClass} style={fieldStyle} value={editForm.href} onChange={(e) => setEditForm({ ...editForm, href: e.target.value })} />
                 <div className="h-px" style={{ background: "var(--rule)" }} />
                 <input placeholder="Title" className={fieldClass} style={fieldStyle} value={editForm.title} onChange={(e) => setEditForm({ ...editForm, title: e.target.value })} />
                 <input placeholder="Subtitle" className={fieldClass} style={fieldStyle} value={editForm.subtitle} onChange={(e) => setEditForm({ ...editForm, subtitle: e.target.value })} />
@@ -309,7 +324,6 @@ export default function WorksAdmin({ initialWorks }: Props) {
                 </div>
                 <input placeholder="Date" className={fieldClass} style={fieldStyle} value={editForm.date} onChange={(e) => setEditForm({ ...editForm, date: e.target.value })} />
                 <textarea placeholder="Description" rows={3} className={fieldClass} style={fieldStyle} value={editForm.description} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} />
-                <input placeholder="Or paste a URL" className={fieldClass} style={fieldStyle} value={editForm.href} onChange={(e) => setEditForm({ ...editForm, href: e.target.value })} />
                 <div className="flex gap-3">
                   <button onClick={() => handleEdit(work.id)} disabled={saving} className={btnPrimary} style={btnPrimaryStyle}>
                     {saving ? "Saving..." : "Save"}
