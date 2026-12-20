@@ -24,7 +24,7 @@ export default function Home() {
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm md:text-base tracking-[0.25em] uppercase font-semibold px-8 py-4 rounded-full transition-opacity hover:opacity-80"
+            className="text-xs md:text-sm tracking-[0.25em] uppercase font-semibold px-6 py-3 rounded-full transition-opacity hover:opacity-80"
             style={{ fontFamily: "var(--font-body)", background: "var(--d-gold)", color: "var(--coffee-bean)" }}
           >
             Resume ↗
@@ -33,7 +33,7 @@ export default function Home() {
             href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm md:text-base tracking-[0.25em] uppercase font-semibold px-8 py-4 rounded-full border-2 transition-colors hover:bg-[var(--ink)] hover:text-[var(--background)]"
+            className="text-xs md:text-sm tracking-[0.25em] uppercase font-semibold px-6 py-3 rounded-full border-2 transition-colors hover:bg-[var(--ink)] hover:text-[var(--background)]"
             style={{ fontFamily: "var(--font-body)", borderColor: "var(--ink)", color: "var(--ink)" }}
           >
             LinkedIn ↗
