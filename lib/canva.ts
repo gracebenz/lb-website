@@ -5,6 +5,12 @@ export type CanvaProject = {
   title: string;
   href: string;
   order: number;
+  // Optional details, shown like the written works (added Dec 2026).
+  subtitle?: string | null;
+  author?: string | null;
+  venue?: string | null;
+  date?: string | null;
+  description?: string | null;
 };
 
 export async function getCanvaProjects(): Promise<CanvaProject[]> {

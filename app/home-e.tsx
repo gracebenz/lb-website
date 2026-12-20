@@ -71,29 +71,60 @@ export function WorksList({ works }: { works: Work[] }) {
 export function CanvaGrid({ canvaProjects }: { canvaProjects: CanvaProject[] }) {
   return (
     <div className="px-6 md:px-12 py-10 md:py-14">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {canvaProjects.map((p, i) => (
-          <AnimatedCard key={p.title} delay={i * 80}>
+          <AnimatedCard key={p.id ?? p.title} delay={i * 80} className="h-full">
             <a
               href={p.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between gap-6 border rounded-sm p-6 transition-all duration-200 hover:border-[var(--ink)] hover:scale-[1.02]"
+              className="group h-full min-h-[16rem] md:min-h-[20rem] flex flex-col justify-between gap-10 border rounded-sm p-8 md:p-10 transition-all duration-200 hover:border-[var(--ink)] hover:bg-[var(--d-card)]"
               style={{ borderColor: "var(--rule)" }}
             >
-              {/* Canva title — soft linen */}
-              <h3
-                className="text-2xl md:text-3xl font-bold uppercase leading-tight"
-                style={{ fontFamily: "var(--font-display)", color: "var(--ink)" }}
-              >
-                {p.title}
-              </h3>
-              {/* CTA — orange, right-aligned */}
+              <div>
+                {/* Project title */}
+                <h3
+                  className="text-4xl md:text-5xl font-bold uppercase leading-none tracking-tight mb-2 transition-transform duration-200 origin-left group-hover:scale-[1.02]"
+                  style={{ fontFamily: "var(--font-display)", color: "var(--ink)" }}
+                >
+                  {p.title}
+                </h3>
+                {/* Subtitle — same style as written works */}
+                {p.subtitle && (
+                  <p
+                    className="text-xl md:text-2xl leading-none font-semibold uppercase tracking-tight mb-6"
+                    style={{ fontFamily: "var(--font-display)", color: "var(--ink-mid)" }}
+                  >
+                    {p.subtitle}
+                  </p>
+                )}
+                {/* Author · venue · date — orange, same as written works */}
+                {(p.author || p.venue || p.date) && (
+                  <div
+                    className="flex flex-wrap gap-x-6 gap-y-1 text-xs tracking-widest uppercase mt-4 mb-4"
+                    style={{ fontFamily: "var(--font-body)", color: "var(--d-orange)" }}
+                  >
+                    {p.author && <span>{p.author}</span>}
+                    {p.venue && <span>{p.venue}</span>}
+                    {p.date && <span>{p.date}</span>}
+                  </div>
+                )}
+                {/* Description */}
+                {p.description && (
+                  <p
+                    className="text-sm leading-relaxed font-light"
+                    style={{ fontFamily: "var(--font-body)", color: "var(--ink-mid)" }}
+                  >
+                    {p.description}
+                  </p>
+                )}
+              </div>
+              {/* Gold button, same style as "Read →" on written works */}
               <span
-                className="text-xs tracking-[0.25em] uppercase self-end transition-opacity group-hover:opacity-60"
-                style={{ fontFamily: "var(--font-body)", color: "var(--d-orange)" }}
+                className="self-end text-xs tracking-[0.25em] uppercase font-medium px-4 py-2 rounded-full"
+                style={{ fontFamily: "var(--font-body)", background: "var(--d-gold)", color: "var(--coffee-bean)" }}
               >
-                View on Canva →
+                View →
               </span>
             </a>
           </AnimatedCard>

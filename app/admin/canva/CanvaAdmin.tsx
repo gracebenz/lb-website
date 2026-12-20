@@ -5,11 +5,13 @@ import type { CanvaProject } from "@/lib/canva";
 
 type Props = { initialProjects: CanvaProject[] };
 
+const emptyForm = { title: "", href: "", subtitle: "", author: "", venue: "", date: "", description: "" };
+
 export default function CanvaAdmin({ initialProjects }: Props) {
   const [projects, setProjects] = useState(initialProjects);
-  const [form, setForm] = useState({ title: "", href: "" });
+  const [form, setForm] = useState(emptyForm);
   const [editId, setEditId] = useState<string | null>(null);
-  const [editForm, setEditForm] = useState({ title: "", href: "" });
+  const [editForm, setEditForm] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
   const [orderDirty, setOrderDirty] = useState(false);
   const [orderStatus, setOrderStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
@@ -25,7 +27,7 @@ export default function CanvaAdmin({ initialProjects }: Props) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),
     });
-    setForm({ title: "", href: "" });
+    setForm(emptyForm);
     const res = await fetch("/api/admin/canva/list", { cache: "no-store" });
     const fresh: CanvaProject[] = await res.json();
     // Keep any unsaved order on screen and add the new project at the end.
@@ -116,6 +118,13 @@ export default function CanvaAdmin({ initialProjects }: Props) {
         <p className="text-xs tracking-widest uppercase mb-2" style={{ color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}>Add Project</p>
         <input required placeholder="Title" className={fieldClass} style={fieldStyle} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
         <input required placeholder="Canva URL" className={fieldClass} style={fieldStyle} value={form.href} onChange={(e) => setForm({ ...form, href: e.target.value })} />
+        <input placeholder="Subtitle (optional)" className={fieldClass} style={fieldStyle} value={form.subtitle} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} />
+        <div className="grid grid-cols-2 gap-3">
+          <input placeholder="Author (optional)" className={fieldClass} style={fieldStyle} value={form.author} onChange={(e) => setForm({ ...form, author: e.target.value })} />
+          <input placeholder="Venue / class (optional)" className={fieldClass} style={fieldStyle} value={form.venue} onChange={(e) => setForm({ ...form, venue: e.target.value })} />
+        </div>
+        <input placeholder="Date (optional, e.g. May 2025)" className={fieldClass} style={fieldStyle} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
+        <textarea placeholder="Description (optional)" rows={3} className={fieldClass} style={fieldStyle} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
         <button type="submit" disabled={saving} className="self-start px-5 py-2 text-xs font-medium uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40" style={{ background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" }}>
           {saving ? "Saving..." : "Add"}
         </button>
@@ -172,6 +181,13 @@ export default function CanvaAdmin({ initialProjects }: Props) {
               <div className="flex flex-col gap-2">
                 <input placeholder="Title" className={fieldClass} style={fieldStyle} value={editForm.title} onChange={(e) => setEditForm({ ...editForm, title: e.target.value })} />
                 <input placeholder="Canva URL" className={fieldClass} style={fieldStyle} value={editForm.href} onChange={(e) => setEditForm({ ...editForm, href: e.target.value })} />
+                <input placeholder="Subtitle" className={fieldClass} style={fieldStyle} value={editForm.subtitle} onChange={(e) => setEditForm({ ...editForm, subtitle: e.target.value })} />
+                <div className="grid grid-cols-2 gap-3">
+                  <input placeholder="Author" className={fieldClass} style={fieldStyle} value={editForm.author} onChange={(e) => setEditForm({ ...editForm, author: e.target.value })} />
+                  <input placeholder="Venue / class" className={fieldClass} style={fieldStyle} value={editForm.venue} onChange={(e) => setEditForm({ ...editForm, venue: e.target.value })} />
+                </div>
+                <input placeholder="Date" className={fieldClass} style={fieldStyle} value={editForm.date} onChange={(e) => setEditForm({ ...editForm, date: e.target.value })} />
+                <textarea placeholder="Description" rows={3} className={fieldClass} style={fieldStyle} value={editForm.description} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} />
                 <div className="flex gap-3 mt-1">
                   <button onClick={() => handleEdit(project.id)} disabled={saving} className="text-xs uppercase tracking-widest px-4 py-1.5 hover:opacity-70 disabled:opacity-40" style={{ background: "var(--d-gold)", color: "var(--coffee-bean)" }}>Save</button>
                   <button onClick={() => setEditId(null)} className="text-xs uppercase tracking-widest px-4 py-1.5 hover:opacity-70" style={{ border: "1px solid var(--rule)" }}>Cancel</button>
@@ -181,7 +197,7 @@ export default function CanvaAdmin({ initialProjects }: Props) {
               <div className="flex items-center justify-between gap-4">
                 <p className="font-semibold text-sm">{project.title}</p>
                 <div className="flex gap-3 shrink-0">
-                  <button onClick={() => { setEditId(project.id); setEditForm({ title: project.title, href: project.href }); }} className="text-xs uppercase tracking-widest hover:opacity-70">Edit</button>
+                  <button onClick={() => { setEditId(project.id); setEditForm({ title: project.title, href: project.href, subtitle: project.subtitle ?? "", author: project.author ?? "", venue: project.venue ?? "", date: project.date ?? "", description: project.description ?? "" }); }} className="text-xs uppercase tracking-widest hover:opacity-70">Edit</button>
                   <button onClick={() => handleDelete(project.id)} className="text-xs uppercase tracking-widest hover:opacity-70" style={{ color: "#e53e3e" }}>Delete</button>
                 </div>
               </div>
