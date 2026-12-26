@@ -41,7 +41,7 @@ export default function Home() {
 
         {/* Short line about Lian, under the name */}
         <p
-          className="mt-5 md:mt-6 text-sm md:text-lg tracking-[0.25em] uppercase"
+          className="mt-5 md:mt-6 text-sm md:text-xl tracking-[0.25em] uppercase"
           style={{ fontFamily: "var(--font-body)", color: "var(--ink-mid)" }}
         >
           NYU Gallatin <span aria-hidden="true" style={{ color: "var(--d-orange)" }}>·</span> Class of 2031
