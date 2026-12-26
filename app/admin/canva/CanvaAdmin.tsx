@@ -165,7 +165,7 @@ export default function CanvaAdmin({ initialProjects }: Props) {
   return (
     <div className="max-w-3xl mx-auto flex flex-col gap-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-[1.35rem] font-bold uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
+        <h1 className="text-[1.31rem] font-bold uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
           Visual Projects
         </h1>
         {!adding && (

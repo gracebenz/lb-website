@@ -24,10 +24,3 @@ body {
 .btn-label {
   text-box: trim-both cap alphabetic;
 }
-
-/* Headings use Saira at 82% width: a little narrower than its normal width,
-   a little wider than the earlier Barlow Semi Condensed. */
-[style*="--font-display"] {
-  font-stretch: 82%;
-  font-variation-settings: "wdth" 82;
-}

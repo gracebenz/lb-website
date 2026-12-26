@@ -27,7 +27,7 @@ export default function AdminLogin() {
   return (
     <div className="min-h-screen flex items-center justify-center" style={{ background: "var(--background)" }}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full max-w-sm px-6">
-        <h1 className="text-[1.35rem] font-bold uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
+        <h1 className="text-[1.31rem] font-bold uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
           Admin
         </h1>
         <input

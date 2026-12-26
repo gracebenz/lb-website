@@ -39,7 +39,7 @@ export default function ResumeAdmin({ initial }: { initial: ResumeInfo }) {
 
   return (
     <div className="max-w-3xl mx-auto flex flex-col gap-8" style={{ fontFamily: "var(--font-body)" }}>
-      <h1 className="text-[1.35rem] font-bold uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
+      <h1 className="text-[1.31rem] font-bold uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
         Resume
       </h1>
 
