@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Barlow, Inter } from "next/font/google";
+import { Barlow_Semi_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "./site-header";
 import { CurrentYear } from "./current-year";
 import { CONTACT_EMAIL } from "./links";
 
-// Heading font: Barlow (squarer letters than the earlier Barlow Condensed).
-const barlow = Barlow({
+// Heading font: Barlow Semi Condensed (a little wider than the earlier Barlow Condensed).
+const barlow = Barlow_Semi_Condensed({
   variable: "--font-display",
   subsets: ["latin"],
   weight: ["600", "700"],

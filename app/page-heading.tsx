@@ -3,7 +3,7 @@ export function PageHeading({ title, subtitle }: { title: string; subtitle?: str
   return (
     <div className="px-6 md:px-12 pt-10 md:pt-14 pb-6 border-b" style={{ borderColor: "var(--rule)" }}>
       <h1
-        className="text-[1.17rem] md:text-[2.35rem] leading-none font-bold uppercase tracking-wide"
+        className="text-[1.31rem] md:text-[2.6rem] leading-none font-bold uppercase tracking-wide"
         style={{ fontFamily: "var(--font-display)", color: "var(--d-gold)" }}
       >
         {title}
