@@ -32,7 +32,9 @@ export default function Home() {
       <section className="px-6 md:px-12 pt-16 md:pt-24 pb-12 md:pb-16">
         <h1
           className="text-[19.1vw] md:text-[13.1vw] leading-[0.85] font-bold uppercase tracking-tight"
-          style={{ fontFamily: "var(--font-display)", color: "var(--ink)" }}
+          // The negative margin cancels the font's built-in space before the "L",
+          // so the name lines up with the text and buttons below it.
+          style={{ fontFamily: "var(--font-display)", color: "var(--ink)", marginLeft: "-0.053em" }}
         >
           Lian Benz
         </h1>
