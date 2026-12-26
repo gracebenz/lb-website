@@ -18,9 +18,24 @@ const inter = Inter({
   weight: ["300", "400", "500"],
 });
 
+// Title, description and preview picture shown when someone shares a link to the site.
+// The picture itself is app/opengraph-image.png (and twitter-image.png for X/Twitter).
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.lianbenz.com"),
   title: "Lian Benz",
-  description: "Essays and published works by Lian Benz.",
+  description: "Written works and visual projects by Lian Benz.",
+  openGraph: {
+    title: "Lian Benz",
+    description: "Written works and visual projects by Lian Benz.",
+    url: "/",
+    siteName: "Lian Benz",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Lian Benz",
+    description: "Written works and visual projects by Lian Benz.",
+  },
 };
 
 export default function RootLayout({
