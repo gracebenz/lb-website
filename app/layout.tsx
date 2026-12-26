@@ -36,12 +36,14 @@ export default function RootLayout({
           style={{ borderColor: "var(--rule)", color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}
         >
           <span>© <CurrentYear /> Lian Benz</span>
+          {/* Gold outline button with slightly softened corners */}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="transition-opacity hover:opacity-70"
-            style={{ color: "var(--d-gold)" }}
+            className="inline-flex items-center gap-2 leading-none font-semibold tracking-[0.22em] px-4 py-2.5 rounded-[3px] border-[1.5px] border-[var(--d-gold)] text-[var(--d-gold)] transition-colors hover:bg-[var(--d-gold)] hover:text-[var(--background)]"
           >
-            Email me →
+            <span>Email me</span>
+            {/* The negative margin cancels the letter spacing after the arrow, so the label is centered */}
+            <span aria-hidden="true" style={{ marginRight: "-0.22em" }}>→</span>
           </a>
         </footer>
       </body>
