@@ -86,12 +86,14 @@ export default function Home() {
               >
                 {s.blurb}
               </p>
-              <span
-                className="text-4xl md:text-5xl leading-none transition-transform duration-200 group-hover:translate-x-2"
-                style={{ color: "var(--d-orange)" }}
+              {/* Solid orange triangle, drawn as an icon so iPhones don't turn it into an emoji */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 12 14"
+                className="w-6 h-7 md:w-7 md:h-8 shrink-0 transition-transform duration-200 group-hover:translate-x-2"
               >
-                →
-              </span>
+                <path d="M1 1 11 7 1 13Z" fill="var(--d-orange)" />
+              </svg>
             </div>
           </Link>
         ))}
