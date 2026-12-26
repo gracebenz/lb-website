@@ -12,6 +12,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </span>
         <Link href="/admin/works" className="text-xs tracking-widest uppercase hover:opacity-70">Written Works</Link>
         <Link href="/admin/projects" className="text-xs tracking-widest uppercase hover:opacity-70">Visual Projects</Link>
+        <Link href="/admin/resume" className="text-xs tracking-widest uppercase hover:opacity-70">Resume</Link>
         <form action="/api/admin/logout" method="POST" className="ml-auto">
           <button
             type="submit"

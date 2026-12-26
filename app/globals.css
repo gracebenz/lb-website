@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b213b;
+  --background: #142f54;
   --ink: #e0e2db;
   --ink-mid: #8faabf;
-  --rule: #1e3f5a;
+  --rule: #2a5179;
   --royal-gold: #ffcc33;
-  --coffee-bean: #0b213b;
+  --coffee-bean: #142f54;
   --accent: #d44500;
 
-  --d-card: #122840;
+  --d-card: #1a3860;
   --d-orange: #d44500;
   --d-gold: #ffcc33;
 }
