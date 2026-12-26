@@ -14,7 +14,7 @@ export default function LoggedOutPage() {
           You&apos;ve been logged out
         </p>
         <h1
-          className="text-[1.96rem] md:text-[3.26rem] font-bold uppercase tracking-tight"
+          className="text-[2.03rem] md:text-[3.38rem] font-bold uppercase tracking-tight"
           style={{ fontFamily: "var(--font-display)" }}
         >
           See you later

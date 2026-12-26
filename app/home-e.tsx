@@ -18,7 +18,7 @@ export function WorksList({ works }: { works: Work[] }) {
             <div className="px-6 md:px-12 py-10 md:py-14">
               {/* Title — gold */}
               <h2
-                className="text-[7vw] md:text-[5.2vw] leading-none font-bold uppercase tracking-tight mb-1 transition-transform duration-200 origin-left group-hover:scale-[1.02]"
+                className="text-[7.2vw] md:text-[5.4vw] leading-none font-bold uppercase tracking-tight mb-1 transition-transform duration-200 origin-left group-hover:scale-[1.02]"
                 style={{ fontFamily: "var(--font-display)", color: "var(--ink)" }}
               >
                 {work.title}
@@ -26,7 +26,7 @@ export function WorksList({ works }: { works: Work[] }) {
               {/* Subtitle — steel blue-gray */}
               {work.subtitle && (
                 <p
-                  className="text-[3.5vw] md:text-[2.2vw] leading-none font-semibold uppercase tracking-tight mb-8 transition-transform duration-200 origin-left group-hover:scale-[1.02]"
+                  className="text-[3.6vw] md:text-[2.25vw] leading-none font-semibold uppercase tracking-tight mb-8 transition-transform duration-200 origin-left group-hover:scale-[1.02]"
                   style={{ fontFamily: "var(--font-display)", color: "var(--ink-mid)" }}
                 >
                   {work.subtitle}
@@ -84,7 +84,7 @@ export function CanvaGrid({ canvaProjects }: { canvaProjects: CanvaProject[] }) 
               <div>
                 {/* Project title */}
                 <h3
-                  className="text-[1.96rem] md:text-[2.6rem] font-bold uppercase leading-none tracking-tight mb-2 transition-transform duration-200 origin-left group-hover:scale-[1.02]"
+                  className="text-[2.03rem] md:text-[2.7rem] font-bold uppercase leading-none tracking-tight mb-2 transition-transform duration-200 origin-left group-hover:scale-[1.02]"
                   style={{ fontFamily: "var(--font-display)", color: "var(--ink)" }}
                 >
                   {p.title}
@@ -92,7 +92,7 @@ export function CanvaGrid({ canvaProjects }: { canvaProjects: CanvaProject[] }) 
                 {/* Subtitle — same style as written works */}
                 {p.subtitle && (
                   <p
-                    className="text-[1.09rem] md:text-[1.31rem] leading-none font-semibold uppercase tracking-tight mb-6"
+                    className="text-[1.13rem] md:text-[1.35rem] leading-none font-semibold uppercase tracking-tight mb-6"
                     style={{ fontFamily: "var(--font-display)", color: "var(--ink-mid)" }}
                   >
                     {p.subtitle}

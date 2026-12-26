@@ -31,7 +31,7 @@ export default function Home() {
     <div className="flex flex-col">
       <section className="px-6 md:px-12 pt-16 md:pt-24 pb-12 md:pb-16">
         <h1
-          className="text-[19.1vw] md:text-[13.1vw] leading-[0.85] font-bold uppercase tracking-tight"
+          className="text-[19.8vw] md:text-[13.5vw] leading-[0.85] font-bold uppercase tracking-tight"
           style={{ fontFamily: "var(--font-display)", color: "var(--ink)" }}
         >
           Lian Benz
@@ -74,7 +74,7 @@ export default function Home() {
             style={{ borderColor: "var(--rule)" }}
           >
             <h2
-              className="text-[11.3vw] md:text-[4.8vw] leading-none font-bold uppercase tracking-tight transition-transform duration-200 origin-left group-hover:scale-[1.03]"
+              className="text-[11.7vw] md:text-[4.95vw] leading-none font-bold uppercase tracking-tight transition-transform duration-200 origin-left group-hover:scale-[1.03]"
               style={{ fontFamily: "var(--font-display)", color: "var(--ink)" }}
             >
               {s.title}

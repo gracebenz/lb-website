@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Barlow_Semi_Condensed, Inter } from "next/font/google";
+import { Saira, Inter } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "./site-header";
 import { CurrentYear } from "./current-year";
 import { CONTACT_EMAIL } from "./links";
 
-// Heading font: Barlow Semi Condensed (a little wider than the earlier Barlow Condensed).
-const barlow = Barlow_Semi_Condensed({
+// Heading font: Saira, set slightly narrow (82% width, see globals.css).
+const saira = Saira({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  axes: ["wdth"],
 });
 
 const inter = Inter({
@@ -27,7 +27,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
+    <html lang="en" className={`${saira.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col" style={{ background: "var(--background)", color: "var(--ink)" }}>
         <SiteHeader />
         <main className="flex-1">{children}</main>
