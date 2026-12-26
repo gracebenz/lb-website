@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Inter } from "next/font/google";
+import { Barlow, Inter } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "./site-header";
 import { CurrentYear } from "./current-year";
 
-const barlowCondensed = Barlow_Condensed({
+// Heading font: Barlow (squarer letters than the earlier Barlow Condensed).
+const barlow = Barlow({
   variable: "--font-display",
   subsets: ["latin"],
   weight: ["600", "700"],
@@ -25,7 +26,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${barlowCondensed.variable} ${inter.variable}`}>
+    <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col" style={{ background: "var(--background)", color: "var(--ink)" }}>
         <SiteHeader />
         <main className="flex-1">{children}</main>
