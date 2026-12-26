@@ -8,6 +8,24 @@ const sections = [
   { href: "/projects", title: "Visual Projects", blurb: "Presentations & visual work" },
 ];
 
+// A small "↗" arrow drawn as an icon, so iPhones don't swap it for an emoji.
+function ExternalArrow() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 12 12"
+      className="w-[1em] h-[1em] shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <div className="flex flex-col">
@@ -24,19 +42,23 @@ export default function Home() {
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs md:text-sm tracking-[0.25em] uppercase font-semibold px-6 py-3 rounded-full transition-opacity hover:opacity-80"
+            className="inline-flex items-center justify-center gap-2.5 leading-none text-xs md:text-sm tracking-[0.25em] uppercase font-semibold px-6 py-3.5 rounded-full transition-opacity hover:opacity-80"
             style={{ fontFamily: "var(--font-body)", background: "var(--d-gold)", color: "var(--coffee-bean)" }}
           >
-            Resume ↗
+            {/* The negative margin cancels the extra letter spacing after the last letter, so the label is truly centered */}
+            <span className="btn-label" style={{ marginRight: "-0.25em" }}>Resume</span>
+            <ExternalArrow />
           </a>
           <a
             href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs md:text-sm tracking-[0.25em] uppercase font-semibold px-6 py-3 rounded-full border-2 transition-colors hover:bg-[var(--ink)] hover:text-[var(--background)]"
+            className="inline-flex items-center justify-center gap-2.5 leading-none text-xs md:text-sm tracking-[0.25em] uppercase font-semibold px-6 py-3.5 rounded-full border-2 transition-colors hover:bg-[var(--ink)] hover:text-[var(--background)]"
             style={{ fontFamily: "var(--font-body)", borderColor: "var(--ink)", color: "var(--ink)" }}
           >
-            LinkedIn ↗
+            {/* The negative margin cancels the extra letter spacing after the last letter, so the label is truly centered */}
+            <span className="btn-label" style={{ marginRight: "-0.25em" }}>LinkedIn</span>
+            <ExternalArrow />
           </a>
         </div>
       </section>

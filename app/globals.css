@@ -18,3 +18,9 @@ body {
   background: var(--background);
   color: var(--ink);
 }
+
+/* Button labels: trim the empty space above and below capital letters
+   so all-caps text sits exactly in the vertical middle of its button. */
+.btn-label {
+  text-box: trim-both cap alphabetic;
+}
