@@ -1,13 +1,14 @@
 "use client";
 
+import DatabaseWarning from "@/app/admin/DatabaseWarning";
 import { useState, useRef, useEffect } from "react";
 import type { Work } from "@/lib/works";
 
-type Props = { initialWorks: Work[] };
+type Props = { initialWorks: Work[]; dbError?: string | null };
 
 const emptyForm = { title: "", subtitle: "", author: "", venue: "", date: "", description: "", href: "" };
 
-export default function WorksAdmin({ initialWorks }: Props) {
+export default function WorksAdmin({ initialWorks, dbError = null }: Props) {
   const [works, setWorks] = useState(initialWorks);
   const [adding, setAdding] = useState(false);
   const [form, setForm] = useState(emptyForm);
@@ -64,7 +65,8 @@ export default function WorksAdmin({ initialWorks }: Props) {
       setPdfFile(null);
       setAdding(false);
       const res = await fetch("/api/admin/works/list", { cache: "no-store" });
-      const fresh: Work[] = await res.json();
+      const freshData = await res.json();
+      const fresh: Work[] = Array.isArray(freshData) ? freshData : [];
       // Keep any unsaved order on screen and add the new work at the end.
       setWorks((prev) => [...prev, ...fresh.filter((f) => !prev.some((p) => p.id === f.id))]);
     } catch (err) {
@@ -137,7 +139,8 @@ export default function WorksAdmin({ initialWorks }: Props) {
 
   async function discardOrder() {
     const res = await fetch("/api/admin/works/list", { cache: "no-store" });
-    setWorks(await res.json());
+    const list = await res.json();
+    if (Array.isArray(list)) setWorks(list);
     setOrderDirty(false);
     setOrderStatus("idle");
   }
@@ -158,6 +161,9 @@ export default function WorksAdmin({ initialWorks }: Props) {
 
   return (
     <div className="max-w-3xl mx-auto flex flex-col gap-8">
+      {dbError && <DatabaseWarning error={dbError} />}
+      {/* While the database can't be reached, every button and field below is switched off */}
+      <fieldset disabled={!!dbError} style={{ display: "contents", border: 0, padding: 0, margin: 0, minWidth: 0 }}>
       <div className="flex items-center justify-between">
         <h1 className="text-[1.31rem] font-bold uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
           Written Works
@@ -361,6 +367,7 @@ export default function WorksAdmin({ initialWorks }: Props) {
           </div>
         ))}
       </div>
+      </fieldset>
     </div>
   );
 }

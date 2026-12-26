@@ -1,13 +1,14 @@
 "use client";
 
+import DatabaseWarning from "@/app/admin/DatabaseWarning";
 import { useState, useRef, useEffect } from "react";
 import type { CanvaProject } from "@/lib/canva";
 
-type Props = { initialProjects: CanvaProject[] };
+type Props = { initialProjects: CanvaProject[]; dbError?: string | null };
 
 const emptyForm = { title: "", href: "", subtitle: "", author: "", venue: "", date: "", description: "" };
 
-export default function CanvaAdmin({ initialProjects }: Props) {
+export default function CanvaAdmin({ initialProjects, dbError = null }: Props) {
   const [projects, setProjects] = useState(initialProjects);
   const [form, setForm] = useState(emptyForm);
   const [adding, setAdding] = useState(false);
@@ -68,7 +69,8 @@ export default function CanvaAdmin({ initialProjects }: Props) {
       const data = await res.json().catch(() => ({ ok: false }));
       if (!res.ok || !data.ok) throw new Error(data.error || "Couldn't save");
       const list = await fetch("/api/admin/canva/list", { cache: "no-store" });
-      const fresh: CanvaProject[] = await list.json();
+      const freshData = await list.json();
+      const fresh: CanvaProject[] = Array.isArray(freshData) ? freshData : [];
       // Keep any unsaved order on screen and add the new project at the end.
       setProjects((prev) => [...prev, ...fresh.filter((f) => !prev.some((p) => p.id === f.id))]);
       cancelAdd();
@@ -146,7 +148,8 @@ export default function CanvaAdmin({ initialProjects }: Props) {
 
   async function discardOrder() {
     const res = await fetch("/api/admin/canva/list", { cache: "no-store" });
-    setProjects(await res.json());
+    const list = await res.json();
+    if (Array.isArray(list)) setProjects(list);
     setOrderDirty(false);
     setOrderStatus("idle");
   }
@@ -164,6 +167,9 @@ export default function CanvaAdmin({ initialProjects }: Props) {
 
   return (
     <div className="max-w-3xl mx-auto flex flex-col gap-8">
+      {dbError && <DatabaseWarning error={dbError} />}
+      {/* While the database can't be reached, every button and field below is switched off */}
+      <fieldset disabled={!!dbError} style={{ display: "contents", border: 0, padding: 0, margin: 0, minWidth: 0 }}>
       <div className="flex items-center justify-between">
         <h1 className="text-[1.31rem] font-bold uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
           Visual Projects
@@ -332,6 +338,7 @@ export default function CanvaAdmin({ initialProjects }: Props) {
           </div>
         ))}
       </div>
+      </fieldset>
     </div>
   );
 }

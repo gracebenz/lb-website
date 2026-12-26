@@ -13,10 +13,12 @@ export type Work = {
 };
 
 export async function getWorks(): Promise<Work[]> {
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("lb_works")
     .select("*")
     .order("order", { ascending: true });
+  // Report a database problem instead of pretending there are no works.
+  if (error) throw new Error(error.message);
   return data ?? [];
 }
 

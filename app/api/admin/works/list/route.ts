@@ -7,6 +7,11 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   const denied = await requireAdmin(request);
   if (denied) return denied;
-  const works = await getWorks();
-  return Response.json(works);
+  try {
+    const works = await getWorks();
+    return Response.json(works);
+  } catch (err) {
+    const error = err instanceof Error ? err.message : "Database unavailable";
+    return Response.json({ ok: false, error }, { status: 503 });
+  }
 }

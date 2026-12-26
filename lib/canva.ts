@@ -14,10 +14,12 @@ export type CanvaProject = {
 };
 
 export async function getCanvaProjects(): Promise<CanvaProject[]> {
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("lb_canva_projects")
     .select("*")
     .order("order", { ascending: true });
+  // Report a database problem instead of pretending there are no projects.
+  if (error) throw new Error(error.message);
   return data ?? [];
 }
 

@@ -7,6 +7,11 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   const denied = await requireAdmin(request);
   if (denied) return denied;
-  const projects = await getCanvaProjects();
-  return Response.json(projects);
+  try {
+    const projects = await getCanvaProjects();
+    return Response.json(projects);
+  } catch (err) {
+    const error = err instanceof Error ? err.message : "Database unavailable";
+    return Response.json({ ok: false, error }, { status: 503 });
+  }
 }
