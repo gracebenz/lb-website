@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "./site-header";
+import { CurrentYear } from "./current-year";
 
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-display",
@@ -32,7 +33,7 @@ export default function RootLayout({
           className="px-6 md:px-12 py-6 text-xs tracking-widest uppercase border-t"
           style={{ borderColor: "var(--rule)", color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}
         >
-          © {new Date().getFullYear()} Lian Benz
+          © <CurrentYear /> Lian Benz
         </footer>
       </body>
     </html>
