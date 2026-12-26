@@ -44,7 +44,14 @@ export default function Home() {
           className="mt-5 md:mt-6 text-sm md:text-xl tracking-[0.25em] uppercase"
           style={{ fontFamily: "var(--font-body)", color: "var(--ink-mid)" }}
         >
-          NYU Gallatin <span aria-hidden="true" style={{ color: "var(--d-orange)" }}>·</span> Class of 2031
+          NYU Gallatin{" "}
+          {/* Orange dot drawn as a small circle so its size is easy to control */}
+          <span
+            aria-hidden="true"
+            className="inline-block rounded-full align-middle"
+            style={{ width: "0.22em", height: "0.22em", background: "var(--d-orange)", margin: "-0.1em 0.38em 0 0.13em" }}
+          />{" "}
+          Class of 2031
         </p>
 
         <div className="mt-8 md:mt-10 flex flex-wrap gap-4">
