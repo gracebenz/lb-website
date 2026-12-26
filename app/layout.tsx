@@ -3,6 +3,7 @@ import { Barlow, Inter } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "./site-header";
 import { CurrentYear } from "./current-year";
+import { CONTACT_EMAIL } from "./links";
 
 // Heading font: Barlow (squarer letters than the earlier Barlow Condensed).
 const barlow = Barlow({
@@ -31,10 +32,17 @@ export default function RootLayout({
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <footer
-          className="px-6 md:px-12 py-6 text-xs tracking-widest uppercase border-t"
+          className="px-6 md:px-12 py-6 text-xs tracking-widest uppercase border-t flex flex-wrap items-center justify-between gap-4"
           style={{ borderColor: "var(--rule)", color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}
         >
-          © <CurrentYear /> Lian Benz
+          <span>© <CurrentYear /> Lian Benz</span>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="transition-opacity hover:opacity-70"
+            style={{ color: "var(--d-gold)" }}
+          >
+            Email me →
+          </a>
         </footer>
       </body>
     </html>
