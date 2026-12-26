@@ -81,7 +81,7 @@ export default function ResumeAdmin({ initial }: { initial: ResumeInfo }) {
           {status === "uploading" ? "Uploading..." : "↑ Replace resume"}
         </button>
         <p className="text-xs" style={{ color: "var(--ink-mid)" }}>
-          Choose a PDF. It replaces the current resume right away, and the Resume buttons on your site open the new one.
+          Choose a PDF.
         </p>
         {status === "done" && (
           <p className="text-xs" style={{ color: "var(--d-gold)" }}>✓ Resume replaced.</p>
