@@ -37,7 +37,15 @@ export default function Home() {
           Lian Benz
         </h1>
 
-        <div className="mt-10 md:mt-12 flex flex-wrap gap-4">
+        {/* Short line about Lian, under the name */}
+        <p
+          className="mt-5 md:mt-6 text-sm md:text-lg tracking-[0.25em] uppercase"
+          style={{ fontFamily: "var(--font-body)", color: "var(--ink-mid)" }}
+        >
+          NYU Gallatin <span aria-hidden="true" style={{ color: "var(--d-orange)" }}>·</span> Class of 2031
+        </p>
+
+        <div className="mt-8 md:mt-10 flex flex-wrap gap-4">
           <a
             href={RESUME_URL}
             target="_blank"
