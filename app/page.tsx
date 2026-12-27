@@ -97,8 +97,9 @@ export default function Home() {
               {s.title}
             </h2>
             <div className="flex items-end justify-between gap-6">
+              {/* Grows a little on hover, together with the heading and the triangle */}
               <p
-                className="text-xs tracking-[0.25em] uppercase"
+                className="text-xs tracking-[0.25em] uppercase transition-transform duration-200 origin-left group-hover:scale-[1.03]"
                 style={{ fontFamily: "var(--font-body)", color: "var(--ink-mid)" }}
               >
                 {s.blurb}
