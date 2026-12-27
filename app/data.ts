@@ -2,7 +2,7 @@
 //
 // The Written Works and Visual Projects pages normally load from the database.
 // If the database can't be reached, they show this list instead, so visitors never see an empty page.
-// Copied from the live site on 26 December 2026 (project dates added 27 December 2026), in the same order as the admin page.
+// Copied from the live site on 26 December 2026 (project dates and Imposed Borders added 27 December 2026), in the same order as the admin page.
 // It does not update by itself: anything added through the admin page after that date isn't here.
 
 export const canvaProjects = [
@@ -78,5 +78,15 @@ export const works = [
     description:
       "A data-driven investigation into the socioeconomic and demographic factors that drive SAT score disparities across New York City public schools.",
     href: "/sat-demographics.pdf",
+  },
+  {
+    title: "Imposed Borders and Their Consequences",
+    subtitle: "A Comparative Analysis of the Radcliffe Line and the 38th Parallel",
+    author: "Lian Benz & Achilleas Kambouroglou",
+    venue: "Avenues: The World School",
+    date: "May 2026",
+    description:
+      "A comparison of two hastily drawn borders, the partition of India and Pakistan and the division of Korea, tracing their human and economic toll and the unexpected rise of the Korean DMZ as a wildlife refuge.",
+    href: "/imposed-borders.pdf",
   },
 ];
