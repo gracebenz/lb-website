@@ -70,7 +70,7 @@ export default function Home() {
             href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 leading-none text-xs md:text-sm tracking-[0.25em] uppercase font-semibold px-6 py-3.5 rounded-full border-2 transition-colors hover:bg-[var(--ink)] hover:text-[var(--background)]"
+            className="inline-flex items-center justify-center gap-2.5 leading-none text-xs md:text-sm tracking-[0.25em] uppercase font-semibold px-6 py-3.5 rounded-full border-2 transition-opacity hover:opacity-80"
             style={{ fontFamily: "var(--font-body)", borderColor: "var(--ink)", color: "var(--ink)" }}
           >
             {/* The negative margin cancels the extra letter spacing after the last letter, so the label is truly centered */}
