@@ -2,12 +2,12 @@
 //
 // The Written Works and Visual Projects pages normally load from the database.
 // If the database can't be reached, they show this list instead, so visitors never see an empty page.
-// Copied from the live site on 26 December 2026 (project dates and Imposed Borders added 27 December 2026), in the same order as the admin page.
+// Copied from the live site on 26 December 2026 (project dates, Imposed Borders and the Euler title updated 27 December 2026), in the same order as the admin page.
 // It does not update by itself: anything added through the admin page after that date isn't here.
 
 export const canvaProjects = [
   {
-    title: "Euler Trails & Euler Circuits",
+    title: "Euler Trails & Circuits",
     subtitle: "A Discrete Math Textbook Chapter",
     author: "Lian Benz",
     venue: "Avenues: The World School",
