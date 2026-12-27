@@ -22,7 +22,7 @@ export function WorksList({ works }: { works: Work[] }) {
             href={work.href ?? "#"}
             target="_blank"
             rel="noopener noreferrer"
-            className="block border-b group"
+            className="block border-b group transition-colors duration-200 hover:bg-[var(--d-card)]"
             style={{ borderColor: "var(--rule)" }}
           >
             <div className="px-6 md:px-12 py-10 md:py-14">
