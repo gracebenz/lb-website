@@ -2,6 +2,16 @@ import { AnimatedCard } from "./animated-card";
 import type { Work } from "@/lib/works";
 import type { CanvaProject } from "@/lib/canva";
 
+// Small right arrow drawn as a shape (not a text character), so it sits exactly
+// in the middle of the Read / View buttons and looks the same on every device.
+function RightArrow() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 12 12" className="w-[1em] h-[1em] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M1 6h10M7.5 2.5 11 6 7.5 9.5" />
+    </svg>
+  );
+}
+
 // The list of written works (used on /works).
 export function WorksList({ works }: { works: Work[] }) {
   return (
@@ -53,10 +63,12 @@ export function WorksList({ works }: { works: Work[] }) {
                 </p>
                 {/* CTA — gold bg, prussian blue text; grows a little when pointed at */}
                 <span
-                  className="shrink-0 text-xs tracking-[0.25em] uppercase font-medium px-4 py-2 rounded-full transition-transform duration-200 hover:scale-[1.12]"
+                  className="shrink-0 inline-flex items-center justify-center gap-[0.75em] leading-none text-xs tracking-[0.25em] uppercase font-medium px-4 py-2.5 rounded-full transition-transform duration-200 hover:scale-[1.12]"
                   style={{ fontFamily: "var(--font-body)", background: "var(--d-gold)", color: "var(--coffee-bean)" }}
                 >
-                  Read →
+                  {/* The negative margin cancels the extra letter spacing after the last letter, so the word is truly centered */}
+                  <span className="btn-label" style={{ marginRight: "-0.25em" }}>Read</span>
+                  <RightArrow />
                 </span>
               </div>
             </div>
@@ -119,12 +131,13 @@ export function CanvaGrid({ canvaProjects }: { canvaProjects: CanvaProject[] }) 
                   </p>
                 )}
               </div>
-              {/* Gold button, same style as "Read →" on written works; grows a little when pointed at */}
+              {/* Gold button, same style as the Read button on written works; grows a little when pointed at */}
               <span
-                className="self-end text-xs tracking-[0.25em] uppercase font-medium px-4 py-2 rounded-full transition-transform duration-200 hover:scale-[1.12]"
+                className="self-end inline-flex items-center justify-center gap-[0.75em] leading-none text-xs tracking-[0.25em] uppercase font-medium px-4 py-2.5 rounded-full transition-transform duration-200 hover:scale-[1.12]"
                 style={{ fontFamily: "var(--font-body)", background: "var(--d-gold)", color: "var(--coffee-bean)" }}
               >
-                View →
+                <span className="btn-label" style={{ marginRight: "-0.25em" }}>View</span>
+                <RightArrow />
               </span>
             </a>
           </AnimatedCard>
