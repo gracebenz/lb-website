@@ -18,7 +18,7 @@ export function WorksList({ works }: { works: Work[] }) {
             <div className="px-6 md:px-12 py-10 md:py-14">
               {/* Title — gold */}
               <h2
-                className="text-[7vw] md:text-[5.2vw] leading-none font-bold uppercase tracking-tight mb-1 transition-transform duration-200 origin-left group-hover:scale-[1.02]"
+                className="text-[7vw] md:text-[5.2vw] leading-none font-bold uppercase tracking-tight mb-1"
                 style={{ fontFamily: "var(--font-display)", color: "var(--ink)" }}
               >
                 {work.title}
@@ -26,7 +26,7 @@ export function WorksList({ works }: { works: Work[] }) {
               {/* Subtitle — steel blue-gray */}
               {work.subtitle && (
                 <p
-                  className="text-[3.5vw] md:text-[2.2vw] leading-none font-semibold uppercase tracking-tight mb-8 transition-transform duration-200 origin-left group-hover:scale-[1.02]"
+                  className="text-[3.5vw] md:text-[2.2vw] leading-none font-semibold uppercase tracking-tight mb-8"
                   style={{ fontFamily: "var(--font-display)", color: "var(--ink-mid)" }}
                 >
                   {work.subtitle}
@@ -51,9 +51,9 @@ export function WorksList({ works }: { works: Work[] }) {
                 >
                   {work.description}
                 </p>
-                {/* CTA — gold bg, prussian blue text */}
+                {/* CTA — gold bg, prussian blue text; grows a little when pointed at */}
                 <span
-                  className="shrink-0 text-xs tracking-[0.25em] uppercase font-medium px-4 py-2 rounded-full transition-colors"
+                  className="shrink-0 text-xs tracking-[0.25em] uppercase font-medium px-4 py-2 rounded-full transition-transform duration-200 hover:scale-[1.12]"
                   style={{ fontFamily: "var(--font-body)", background: "var(--d-gold)", color: "var(--coffee-bean)" }}
                 >
                   Read →
@@ -84,7 +84,7 @@ export function CanvaGrid({ canvaProjects }: { canvaProjects: CanvaProject[] }) 
               <div>
                 {/* Project title */}
                 <h3
-                  className="text-[1.96rem] md:text-[2.6rem] font-bold uppercase leading-none tracking-tight mb-2 transition-transform duration-200 origin-left group-hover:scale-[1.02]"
+                  className="text-[1.96rem] md:text-[2.6rem] font-bold uppercase leading-none tracking-tight mb-2"
                   style={{ fontFamily: "var(--font-display)", color: "var(--ink)" }}
                 >
                   {p.title}
@@ -119,9 +119,9 @@ export function CanvaGrid({ canvaProjects }: { canvaProjects: CanvaProject[] }) 
                   </p>
                 )}
               </div>
-              {/* Gold button, same style as "Read →" on written works */}
+              {/* Gold button, same style as "Read →" on written works; grows a little when pointed at */}
               <span
-                className="self-end text-xs tracking-[0.25em] uppercase font-medium px-4 py-2 rounded-full"
+                className="self-end text-xs tracking-[0.25em] uppercase font-medium px-4 py-2 rounded-full transition-transform duration-200 hover:scale-[1.12]"
                 style={{ fontFamily: "var(--font-body)", background: "var(--d-gold)", color: "var(--coffee-bean)" }}
               >
                 View →
