@@ -2,7 +2,7 @@
 //
 // The Written Works and Visual Projects pages normally load from the database.
 // If the database can't be reached, they show this list instead, so visitors never see an empty page.
-// Copied from the live site on 26 December 2026, in the same order as the admin page.
+// Copied from the live site on 26 December 2026 (project dates added 27 December 2026), in the same order as the admin page.
 // It does not update by itself: anything added through the admin page after that date isn't here.
 
 export const canvaProjects = [
@@ -11,7 +11,7 @@ export const canvaProjects = [
     subtitle: "A Discrete Math Textbook Chapter",
     author: "Lian Benz",
     venue: "Avenues: The World School",
-    date: null,
+    date: "November 2025",
     description:
       "An illustrated textbook chapter on when a graph has an Euler trail or circuit, from the Seven Bridges of Königsberg to practice problems set around New York City.",
     href: "https://www.canva.com/design/DAG4Tk74Skw/tmP7nu6uSwCTuSMtCbB9_Q/view",
@@ -21,7 +21,7 @@ export const canvaProjects = [
     subtitle: "A Discrete Math Textbook Chapter",
     author: "Lian Benz",
     venue: "Avenues: The World School",
-    date: null,
+    date: "December 2025",
     description:
       "A textbook chapter on quantifiers, predicates, negation, and the converse, inverse and contrapositive, introduced through the puzzle of reading a school grading policy.",
     href: "https://www.canva.com/design/DAG7iVbL9m8/vY6BdlL-jt4F0ww_mSNQ5A/view",
@@ -31,7 +31,7 @@ export const canvaProjects = [
     subtitle: "A Discrete Math Textbook Chapter",
     author: "Lian Benz",
     venue: "Avenues: The World School",
-    date: null,
+    date: "March 2026",
     description:
       "A textbook chapter on how secret messages are encoded and broken, from the Caesar and Vigenère ciphers to the modular arithmetic and prime numbers behind RSA encryption.",
     href: "https://www.canva.com/design/DAHDkAQUmhI/gfUUdSbleSYWXsp8d4DRxA/view",
@@ -72,7 +72,7 @@ export const works = [
   {
     title: "The Demographics Behind SAT Performance",
     subtitle: "An Analysis of New York City Public Schools",
-    author: "Lian Benz & Zoe Tzaivragos",
+    author: "Lian Benz & Zoe Tziavragos",
     venue: "Data Science for Social Impact",
     date: "May 2025",
     description:
