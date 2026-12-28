@@ -6,7 +6,7 @@ name: Update backup copy
 
 on:
   schedule:
-    - cron: "41 4 * * *"
+    - cron: "0 4 * * *"
   workflow_dispatch:
 
 permissions:
