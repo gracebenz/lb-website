@@ -26,9 +26,9 @@ export function WorksList({ works }: { works: Work[] }) {
             style={{ borderColor: "var(--rule)" }}
           >
             <div className="px-6 md:px-12 py-10 md:py-14">
-              {/* Title — gold */}
+              {/* Title — on phones the same size as the Visual Projects titles; bigger on computers */}
               <h2
-                className="text-[7vw] md:text-[5.2vw] leading-none font-bold uppercase tracking-tight mb-1"
+                className="text-[1.96rem] md:text-[5.2vw] leading-none font-bold uppercase tracking-tight mb-2 md:mb-1"
                 style={{ fontFamily: "var(--font-display)", color: "var(--ink)" }}
               >
                 {work.title}
@@ -36,7 +36,7 @@ export function WorksList({ works }: { works: Work[] }) {
               {/* Subtitle — steel blue-gray */}
               {work.subtitle && (
                 <p
-                  className="text-[3.5vw] md:text-[2.2vw] leading-none font-semibold uppercase tracking-tight mb-8"
+                  className="text-[1.09rem] md:text-[2.2vw] leading-none font-semibold uppercase tracking-tight mb-6 md:mb-8"
                   style={{ fontFamily: "var(--font-display)", color: "var(--ink-mid)" }}
                 >
                   {work.subtitle}
@@ -63,7 +63,7 @@ export function WorksList({ works }: { works: Work[] }) {
                 </p>
                 {/* CTA — gold bg, prussian blue text; grows a little when pointed at */}
                 <span
-                  className="shrink-0 inline-flex items-center justify-center gap-[0.75em] leading-none text-xs tracking-[0.25em] uppercase font-medium px-4 py-2.5 rounded-full transition-transform duration-200 hover:scale-[1.12]"
+                  className="self-end md:self-auto shrink-0 inline-flex items-center justify-center gap-[0.75em] leading-none text-xs tracking-[0.25em] uppercase font-medium px-4 py-2.5 rounded-full transition-transform duration-200 hover:scale-[1.12]"
                   style={{ fontFamily: "var(--font-body)", background: "var(--d-gold)", color: "var(--coffee-bean)" }}
                 >
                   {/* The negative margin cancels the extra letter spacing after the last letter, so the word is truly centered */}
