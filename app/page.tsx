@@ -29,9 +29,7 @@ function ExternalArrow() {
 export default function Home() {
   return (
     <div className="flex flex-col">
-      {/* On phones: about 48px of space above the name, and 56px below the Resume/LinkedIn buttons
-          The heading font adds about 2.3vw of empty room above its capitals, so that is taken off the top padding. */}
-      <section className="px-6 md:px-12 pt-[calc(3rem-2.31vw)] md:pt-24 pb-14 md:pb-16">
+      <section className="px-6 md:px-12 pt-16 md:pt-24 pb-12 md:pb-16">
         <h1
           className="text-[19.1vw] md:text-[13.1vw] leading-[0.85] font-bold uppercase tracking-tight"
           // The negative margin cancels the font's built-in space before the "L",
