@@ -48,7 +48,7 @@ export function WorksList({ works }: { works: Work[] }) {
                 className="flex flex-wrap gap-x-8 gap-y-1 text-xs tracking-widest uppercase mb-6"
                 style={{ fontFamily: "var(--font-body)", color: "var(--d-orange)" }}
               >
-                <span>{work.author}</span>
+                {/* Author is hidden on the site for now (still saved in the admin page) */}
                 <span>{work.venue}</span>
                 <span>{work.date}</span>
               </div>
@@ -111,12 +111,12 @@ export function CanvaGrid({ canvaProjects }: { canvaProjects: CanvaProject[] }) 
                   </p>
                 )}
                 {/* Author · venue · date — orange, same as written works */}
-                {(p.author || p.venue || p.date) && (
+                {(p.venue || p.date) && (
                   <div
                     className="flex flex-wrap gap-x-6 gap-y-1 text-xs tracking-widest uppercase mt-4 mb-4"
                     style={{ fontFamily: "var(--font-body)", color: "var(--d-orange)" }}
                   >
-                    {p.author && <span>{p.author}</span>}
+                    {/* Author is hidden on the site for now (still saved in the admin page) */}
                     {p.venue && <span>{p.venue}</span>}
                     {p.date && <span>{p.date}</span>}
                   </div>
