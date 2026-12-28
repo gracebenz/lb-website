@@ -3,7 +3,7 @@
 import DatabaseWarning from "@/app/admin/DatabaseWarning";
 import { useState, useRef, useEffect } from "react";
 import type { CanvaProject } from "@/lib/canva";
-import { PlusIcon, UpArrowIcon } from "@/app/icons";
+import { PlusIcon, UpArrowIcon, CheckIcon } from "@/app/icons";
 
 type Props = { initialProjects: CanvaProject[]; dbError?: string | null };
 
@@ -212,7 +212,7 @@ export default function CanvaAdmin({ initialProjects, dbError = null }: Props) {
             </button>
             {pdfFile && (
               <p className="text-xs mt-1" style={{ color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}>
-                ✓ {pdfFile.name}
+                <span className="inline-flex items-center gap-1.5"><CheckIcon />{pdfFile.name}</span>
               </p>
             )}
           </div>
@@ -251,7 +251,7 @@ export default function CanvaAdmin({ initialProjects, dbError = null }: Props) {
           </p>
           <div className="flex items-center gap-3">
             {orderStatus === "saved" && !orderDirty && (
-              <span className="text-xs uppercase tracking-widest" style={{ color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}>Saved ✓</span>
+              <span className="text-xs uppercase tracking-widest" style={{ color: "var(--ink-mid)", fontFamily: "var(--font-body)" }}><span className="inline-flex items-center gap-1.5">Saved <CheckIcon /></span></span>
             )}
             {orderDirty && (
               <button

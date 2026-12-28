@@ -1,4 +1,5 @@
-// Small icons for buttons, drawn as shapes instead of text characters (+, ↑, →).
+// Small icons for buttons and links, drawn as shapes instead of text characters (+, ↑, →, ←, ✓).
+// RULE FOR THIS SITE: never type a symbol character into a button or link — add a shape here and use it.
 // Text symbols sit at slightly different heights in every font and phones can turn
 // them into emoji; these are always exactly centered next to the button text.
 
@@ -36,4 +37,27 @@ export function RightArrowIcon() {
       <path d="M1 6h10M7.5 2.5 11 6 7.5 9.5" />
     </svg>
   );
+}
+
+export function LeftArrowIcon() {
+  return (
+    <svg {...common}>
+      <path d="M11 6H1M4.5 2.5 1 6l3.5 3.5" />
+    </svg>
+  );
+}
+
+export function CheckIcon() {
+  return (
+    <svg {...common}>
+      <path d="M1.5 6.5 4.5 9.5 10.5 2.5" />
+    </svg>
+  );
+}
+
+// Text inside a button. Letter spacing adds an invisible gap after the last letter,
+// which pushes the words left of center; the negative margin cancels it.
+// Pass the same value as the button's letter spacing, e.g. tracking="0.1em" for tracking-widest.
+export function BtnLabel({ children, tracking }: { children: React.ReactNode; tracking: string }) {
+  return <span style={{ marginRight: `-${tracking}` }}>{children}</span>;
 }

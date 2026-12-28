@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LeftArrowIcon } from "@/app/icons";
 
 export default function LoggedOutPage() {
   return (
@@ -24,10 +25,11 @@ export default function LoggedOutPage() {
       <div className="flex items-center gap-6" style={{ fontFamily: "var(--font-body)" }}>
         <Link
           href="/"
-          className="text-xs tracking-widest uppercase hover:opacity-70 transition-opacity"
+          className="inline-flex items-center gap-2 text-xs tracking-widest uppercase hover:opacity-70 transition-opacity"
           style={{ color: "var(--ink-mid)" }}
         >
-          ← Back to site
+          <LeftArrowIcon />
+          Back to site
         </Link>
         <Link
           href="/admin/login"

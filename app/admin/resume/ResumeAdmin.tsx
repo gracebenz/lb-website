@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { ResumeInfo } from "@/lib/resume";
-import { UpArrowIcon } from "@/app/icons";
+import { UpArrowIcon, RightArrowIcon, CheckIcon } from "@/app/icons";
 
 function formatDate(iso: string | null) {
   if (!iso) return null;
@@ -55,9 +55,9 @@ export default function ResumeAdmin({ initial }: { initial: ResumeInfo }) {
           href={info.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="self-start text-xs uppercase tracking-widest underline underline-offset-4 hover:opacity-70"
+          className="self-start inline-flex items-center gap-1.5 text-xs uppercase tracking-widest underline underline-offset-4 hover:opacity-70"
         >
-          View current resume →
+          View current resume <RightArrowIcon />
         </a>
       </div>
 
@@ -85,7 +85,7 @@ export default function ResumeAdmin({ initial }: { initial: ResumeInfo }) {
           Choose a PDF.
         </p>
         {status === "done" && (
-          <p className="text-xs" style={{ color: "var(--d-gold)" }}>✓ Resume replaced.</p>
+          <p className="text-xs" style={{ color: "var(--d-gold)" }}><span className="inline-flex items-center gap-1.5"><CheckIcon />Resume replaced.</span></p>
         )}
         {status === "error" && (
           <p className="text-xs" style={{ color: "#e53e3e" }}>Couldn&apos;t upload: {error}</p>
