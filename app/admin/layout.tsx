@@ -13,6 +13,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <AdminNavLink href="/admin/works" label="Written Works" />
         <AdminNavLink href="/admin/projects" label="Visual Projects" also={["/admin/canva"]} />
         <AdminNavLink href="/admin/resume" label="Resume" />
+        <AdminNavLink href="/admin/storage" label="Storage" />
         <form action="/api/admin/logout" method="POST" className="ml-auto">
           <button
             type="submit"
