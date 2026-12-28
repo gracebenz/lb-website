@@ -3,6 +3,7 @@
 import DatabaseWarning from "@/app/admin/DatabaseWarning";
 import { useState, useRef, useEffect } from "react";
 import type { Work } from "@/lib/works";
+import { PlusIcon, UpArrowIcon } from "@/app/icons";
 
 type Props = { initialWorks: Work[]; dbError?: string | null };
 
@@ -26,9 +27,11 @@ export default function WorksAdmin({ initialWorks, dbError = null }: Props) {
   const dragItem = useRef<number | null>(null);
   const dragOver = useRef<number | null>(null);
 
-  async function uploadPdf(file: File): Promise<string> {
+  async function uploadPdf(file: File, title: string, author: string): Promise<string> {
     const fd = new FormData();
     fd.append("file", file);
+    fd.append("title", title);
+    fd.append("author", author);
     const res = await fetch("/api/admin/pdfs/upload", { method: "POST", body: fd });
     const data = await res.json();
     if (!data.ok) throw new Error(data.error);
@@ -53,7 +56,7 @@ export default function WorksAdmin({ initialWorks, dbError = null }: Props) {
     setSaving(true);
     try {
       let href = form.href.trim();
-      if (pdfFile) href = await uploadPdf(pdfFile);
+      if (pdfFile) href = await uploadPdf(pdfFile, form.title, form.author);
       const saveRes = await fetch("/api/admin/works", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -86,7 +89,7 @@ export default function WorksAdmin({ initialWorks, dbError = null }: Props) {
     setSaving(true);
     try {
       let href = editForm.href;
-      if (editPdfFile) href = await uploadPdf(editPdfFile);
+      if (editPdfFile) href = await uploadPdf(editPdfFile, editForm.title, editForm.author);
       await fetch(`/api/admin/works/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -155,9 +158,10 @@ export default function WorksAdmin({ initialWorks, dbError = null }: Props) {
 
   const fieldClass = "border px-3 py-2 text-sm outline-none w-full";
   const fieldStyle = { borderColor: "var(--rule)", background: "transparent", color: "var(--ink)", fontFamily: "var(--font-body)" };
-  const btnPrimary = "px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40";
+  // Buttons: the extra left padding balances the letter spacing after the last letter, so labels sit exactly in the middle.
+  const btnPrimary = "inline-flex items-center justify-center gap-2 pl-[calc(1.25rem+0.1em)] pr-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40";
   const btnPrimaryStyle = { background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" };
-  const btnSecondary = "px-5 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70";
+  const btnSecondary = "inline-flex items-center justify-center gap-2 pl-[calc(1.25rem+0.1em)] pr-5 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70";
 
   return (
     <div className="max-w-3xl mx-auto flex flex-col gap-8">
@@ -174,7 +178,8 @@ export default function WorksAdmin({ initialWorks, dbError = null }: Props) {
             className={btnPrimary}
             style={btnPrimaryStyle}
           >
-            + Add Written Work
+            <PlusIcon />
+            Add Written Work
           </button>
         )}
       </div>
@@ -198,10 +203,10 @@ export default function WorksAdmin({ initialWorks, dbError = null }: Props) {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className={btnSecondary + " flex items-center gap-2"}
+              className={btnSecondary}
               style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}
             >
-              <span>↑</span>
+              <UpArrowIcon />
               {pdfFile ? pdfFile.name : "Upload PDF"}
             </button>
             {pdfFile && (
@@ -265,7 +270,7 @@ export default function WorksAdmin({ initialWorks, dbError = null }: Props) {
                 type="button"
                 onClick={discardOrder}
                 disabled={orderStatus === "saving"}
-                className="px-4 py-2 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70 disabled:opacity-40"
+                className="inline-flex items-center justify-center gap-2 pl-[calc(1rem+0.1em)] pr-4 py-2 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70 disabled:opacity-40"
                 style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}
               >
                 Undo
@@ -275,7 +280,7 @@ export default function WorksAdmin({ initialWorks, dbError = null }: Props) {
               type="button"
               onClick={saveOrder}
               disabled={!orderDirty || orderStatus === "saving"}
-              className="px-4 py-2 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40"
+              className="inline-flex items-center justify-center gap-2 pl-[calc(1rem+0.1em)] pr-4 py-2 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40"
               style={{ background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" }}
             >
               {orderStatus === "saving" ? "Saving..." : "Save changes"}
@@ -313,10 +318,10 @@ export default function WorksAdmin({ initialWorks, dbError = null }: Props) {
                   <button
                     type="button"
                     onClick={() => editFileInputRef.current?.click()}
-                    className={btnSecondary + " flex items-center gap-2 text-xs"}
+                    className={btnSecondary}
                     style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}
                   >
-                    <span>↑</span>
+                    <UpArrowIcon />
                     {editPdfFile ? editPdfFile.name : "Replace with PDF"}
                   </button>
                 </div>

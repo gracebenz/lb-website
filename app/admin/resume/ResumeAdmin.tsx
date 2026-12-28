@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { ResumeInfo } from "@/lib/resume";
+import { UpArrowIcon } from "@/app/icons";
 
 function formatDate(iso: string | null) {
   if (!iso) return null;
@@ -34,7 +35,7 @@ export default function ResumeAdmin({ initial }: { initial: ResumeInfo }) {
   }
 
   const btnPrimary =
-    "px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40";
+    "inline-flex items-center justify-center gap-2 pl-[calc(1.25rem+0.1em)] pr-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40";
   const updated = formatDate(info.updatedAt);
 
   return (
@@ -78,7 +79,7 @@ export default function ResumeAdmin({ initial }: { initial: ResumeInfo }) {
           className={`self-start ${btnPrimary}`}
           style={{ background: "var(--d-gold)", color: "var(--coffee-bean)" }}
         >
-          {status === "uploading" ? "Uploading..." : "↑ Replace resume"}
+          {status === "uploading" ? "Uploading..." : <><UpArrowIcon />Replace resume</>}
         </button>
         <p className="text-xs" style={{ color: "var(--ink-mid)" }}>
           Choose a PDF.

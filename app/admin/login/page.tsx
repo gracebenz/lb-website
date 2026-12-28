@@ -43,7 +43,7 @@ export default function AdminLogin() {
         <button
           type="submit"
           disabled={loading}
-          className="px-4 py-3 text-sm font-medium uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40"
+          className="pl-[calc(1rem+0.1em)] pr-4 py-3 text-sm font-medium uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40"
           style={{ background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" }}
         >
           {loading ? "..." : "Enter"}

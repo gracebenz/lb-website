@@ -3,6 +3,7 @@
 import DatabaseWarning from "@/app/admin/DatabaseWarning";
 import { useState, useRef, useEffect } from "react";
 import type { CanvaProject } from "@/lib/canva";
+import { PlusIcon, UpArrowIcon } from "@/app/icons";
 
 type Props = { initialProjects: CanvaProject[]; dbError?: string | null };
 
@@ -26,9 +27,11 @@ export default function CanvaAdmin({ initialProjects, dbError = null }: Props) {
   const dragItem = useRef<number | null>(null);
   const dragOver = useRef<number | null>(null);
 
-  async function uploadPdf(file: File): Promise<string> {
+  async function uploadPdf(file: File, title: string, author: string): Promise<string> {
     const fd = new FormData();
     fd.append("file", file);
+    fd.append("title", title);
+    fd.append("author", author);
     const res = await fetch("/api/admin/pdfs/upload", { method: "POST", body: fd });
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || "PDF upload failed");
@@ -60,7 +63,7 @@ export default function CanvaAdmin({ initialProjects, dbError = null }: Props) {
     setSaving(true);
     try {
       let href = form.href.trim();
-      if (pdfFile) href = await uploadPdf(pdfFile);
+      if (pdfFile) href = await uploadPdf(pdfFile, form.title, form.author);
       const res = await fetch("/api/admin/canva", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -91,7 +94,7 @@ export default function CanvaAdmin({ initialProjects, dbError = null }: Props) {
     setSaving(true);
     try {
       let href = editForm.href;
-      if (editPdfFile) href = await uploadPdf(editPdfFile);
+      if (editPdfFile) href = await uploadPdf(editPdfFile, editForm.title, editForm.author);
       const res = await fetch(`/api/admin/canva/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -175,8 +178,9 @@ export default function CanvaAdmin({ initialProjects, dbError = null }: Props) {
           Visual Projects
         </h1>
         {!adding && (
-          <button onClick={() => setAdding(true)} className="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40" style={{ background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" }}>
-            + Add Visual Project
+          <button onClick={() => setAdding(true)} className="inline-flex items-center justify-center gap-2 pl-[calc(1.25rem+0.1em)] pr-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40" style={{ background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" }}>
+            <PlusIcon />
+            Add Visual Project
           </button>
         )}
       </div>
@@ -200,10 +204,10 @@ export default function CanvaAdmin({ initialProjects, dbError = null }: Props) {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70 flex items-center gap-2"
+              className="inline-flex items-center justify-center gap-2 pl-[calc(1.25rem+0.1em)] pr-5 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70"
               style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}
             >
-              <span>↑</span>
+              <UpArrowIcon />
               {pdfFile ? pdfFile.name : "Upload PDF"}
             </button>
             {pdfFile && (
@@ -230,10 +234,10 @@ export default function CanvaAdmin({ initialProjects, dbError = null }: Props) {
           )}
 
           <div className="flex gap-3 pt-2">
-            <button type="submit" disabled={saving || !form.title} className="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40" style={{ background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" }}>
+            <button type="submit" disabled={saving || !form.title} className="inline-flex items-center justify-center gap-2 pl-[calc(1.25rem+0.1em)] pr-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40" style={{ background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" }}>
               {saving ? "Saving..." : "Save Visual Project"}
             </button>
-            <button type="button" onClick={cancelAdd} className="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70" style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}>
+            <button type="button" onClick={cancelAdd} className="inline-flex items-center justify-center gap-2 pl-[calc(1.25rem+0.1em)] pr-5 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70" style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}>
               Cancel
             </button>
           </div>
@@ -254,7 +258,7 @@ export default function CanvaAdmin({ initialProjects, dbError = null }: Props) {
                 type="button"
                 onClick={discardOrder}
                 disabled={orderStatus === "saving"}
-                className="px-4 py-2 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70 disabled:opacity-40"
+                className="inline-flex items-center justify-center gap-2 pl-[calc(1rem+0.1em)] pr-4 py-2 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70 disabled:opacity-40"
                 style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}
               >
                 Undo
@@ -264,7 +268,7 @@ export default function CanvaAdmin({ initialProjects, dbError = null }: Props) {
               type="button"
               onClick={saveOrder}
               disabled={!orderDirty || orderStatus === "saving"}
-              className="px-4 py-2 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40"
+              className="inline-flex items-center justify-center gap-2 pl-[calc(1rem+0.1em)] pr-4 py-2 text-xs font-semibold uppercase tracking-widest transition-opacity hover:opacity-70 disabled:opacity-40"
               style={{ background: "var(--d-gold)", color: "var(--coffee-bean)", fontFamily: "var(--font-body)" }}
             >
               {orderStatus === "saving" ? "Saving..." : "Save changes"}
@@ -300,10 +304,10 @@ export default function CanvaAdmin({ initialProjects, dbError = null }: Props) {
                   <button
                     type="button"
                     onClick={() => editFileInputRef.current?.click()}
-                    className="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70 flex items-center gap-2"
+                    className="inline-flex items-center justify-center gap-2 pl-[calc(1.25rem+0.1em)] pr-5 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-opacity hover:opacity-70"
                     style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}
                   >
-                    <span>↑</span>
+                    <UpArrowIcon />
                     {editPdfFile ? editPdfFile.name : "Replace with PDF"}
                   </button>
                 </div>
@@ -318,8 +322,8 @@ export default function CanvaAdmin({ initialProjects, dbError = null }: Props) {
                 <input placeholder="Date" className={fieldClass} style={fieldStyle} value={editForm.date} onChange={(e) => setEditForm({ ...editForm, date: e.target.value })} />
                 <textarea placeholder="Description" rows={3} className={fieldClass} style={fieldStyle} value={editForm.description} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} />
                 <div className="flex gap-3 mt-1">
-                  <button onClick={() => handleEdit(project.id)} disabled={saving} className="text-xs uppercase tracking-widest px-4 py-1.5 hover:opacity-70 disabled:opacity-40" style={{ background: "var(--d-gold)", color: "var(--coffee-bean)" }}>Save</button>
-                  <button onClick={() => { setEditId(null); setEditPdfFile(null); }} className="text-xs uppercase tracking-widest px-4 py-1.5 hover:opacity-70" style={{ border: "1px solid var(--rule)" }}>Cancel</button>
+                  <button onClick={() => handleEdit(project.id)} disabled={saving} className="inline-flex items-center justify-center gap-2 text-xs uppercase tracking-widest pl-[calc(1rem+0.1em)] pr-4 py-1.5 hover:opacity-70 disabled:opacity-40" style={{ background: "var(--d-gold)", color: "var(--coffee-bean)" }}>Save</button>
+                  <button onClick={() => { setEditId(null); setEditPdfFile(null); }} className="inline-flex items-center justify-center gap-2 text-xs uppercase tracking-widest pl-[calc(1rem+0.1em)] pr-4 py-1.5 hover:opacity-70" style={{ border: "1px solid var(--rule)" }}>Cancel</button>
                 </div>
               </div>
             ) : (

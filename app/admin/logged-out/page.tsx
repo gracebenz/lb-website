@@ -31,7 +31,7 @@ export default function LoggedOutPage() {
         </Link>
         <Link
           href="/admin/login"
-          className="text-xs tracking-widest uppercase font-semibold px-5 py-2.5 transition-opacity hover:opacity-70"
+          className="text-xs tracking-widest uppercase font-semibold pl-[calc(1.25rem+0.1em)] pr-5 py-2.5 transition-opacity hover:opacity-70"
           style={{ background: "var(--ink)", color: "var(--background)" }}
         >
           Log back in

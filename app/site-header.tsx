@@ -22,7 +22,8 @@ export function SiteHeader() {
     );
   };
 
-  const pill = "tracking-[0.2em] uppercase font-medium px-4 py-1.5 rounded-full border transition-colors hover:opacity-70";
+  // Extra left padding balances the letter spacing after the last letter, so labels are centered.
+  const pill = "inline-flex items-center justify-center tracking-[0.2em] uppercase font-medium pl-[calc(1rem+0.2em)] pr-4 py-1.5 rounded-full border transition-colors hover:opacity-70";
 
   return (
     <header

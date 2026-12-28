@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "./site-header";
 import { CurrentYear } from "./current-year";
 import { CONTACT_EMAIL } from "./links";
+import { RightArrowIcon } from "./icons";
 
 // Heading font: Barlow Semi Condensed (a little wider than the earlier Barlow Condensed).
 const barlow = Barlow_Semi_Condensed({
@@ -56,9 +57,9 @@ export default function RootLayout({
             href={`mailto:${CONTACT_EMAIL}`}
             className="inline-flex items-center gap-2 leading-none font-semibold tracking-[0.22em] px-4 py-2.5 rounded-[3px] border-[1.5px] border-[var(--d-gold)] text-[var(--d-gold)] transition-colors hover:bg-[var(--d-gold)] hover:text-[var(--background)]"
           >
-            <span>Email me</span>
-            {/* The negative margin cancels the letter spacing after the arrow, so the label is centered */}
-            <span aria-hidden="true" style={{ marginRight: "-0.22em" }}>→</span>
+            {/* The negative margin cancels the letter spacing after the last letter, so the label and arrow are centered */}
+            <span style={{ marginRight: "-0.22em" }}>Email me</span>
+            <RightArrowIcon />
           </a>
         </footer>
       </body>
