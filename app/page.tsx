@@ -108,7 +108,7 @@ export default function Home() {
               <svg
                 aria-hidden="true"
                 viewBox="0 0 12 14"
-                className="w-6 h-7 md:w-7 md:h-8 shrink-0 transition-transform duration-200 group-hover:translate-x-2"
+                className="w-7 h-8 md:w-[2.125rem] md:h-10 shrink-0 transition-transform duration-200 group-hover:translate-x-2"
               >
                 <path d="M1 1 11 7 1 13Z" fill="var(--d-orange)" />
               </svg>
