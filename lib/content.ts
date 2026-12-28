@@ -1,6 +1,6 @@
 import { getWorks, type Work } from "./works";
 import { getCanvaProjects, type CanvaProject } from "./canva";
-import { works as backupWorks, canvaProjects as backupCanva } from "@/app/data";
+import { writtenWorks as backupWorks, visualProjects as backupCanva } from "@/app/data";
 
 // If the database can't be reached (or returns nothing), fall back to the backup
 // lists in app/data.ts so the site is never empty.

@@ -57,8 +57,8 @@ async function localize(items) {
 const backup = {
   note: "Backup copy of the site's content, refreshed automatically once a day. Do not edit by hand.",
   updated: new Date().toISOString().slice(0, 10),
-  works: await localize(data.works),
-  canvaProjects: await localize(data.canvaProjects),
+  writtenWorks: await localize(data.writtenWorks ?? data.works ?? []),
+  visualProjects: await localize(data.visualProjects ?? data.canvaProjects ?? []),
 };
 
 if (data.resumeUrl) {

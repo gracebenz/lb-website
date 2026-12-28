@@ -1,7 +1,7 @@
 {
   "note": "Backup copy of the site's content, refreshed automatically once a day. Do not edit by hand.",
   "updated": "2026-12-27",
-  "works": [
+  "writtenWorks": [
     {
       "title": "Ghost Daughters and Bar Girls",
       "subtitle": "Negotiating Marginal Womanhood in Taiwan",
@@ -48,7 +48,7 @@
       "href": "/imposed-borders.pdf"
     }
   ],
-  "canvaProjects": [
+  "visualProjects": [
     {
       "title": "Euler Trails & Circuits",
       "subtitle": "A Discrete Math Textbook Chapter",

@@ -21,8 +21,8 @@ export async function GET() {
     }
     return Response.json({
       ok: true,
-      works: works.map((w) => pick(w, FIELDS)),
-      canvaProjects: canva.map((p) => pick(p, FIELDS)),
+      writtenWorks: works.map((w) => pick(w, FIELDS)),
+      visualProjects: canva.map((p) => pick(p, FIELDS)),
       resumeUrl: resume.uploaded ? resume.url : null,
     });
   } catch (err) {

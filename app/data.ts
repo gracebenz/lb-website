@@ -19,5 +19,5 @@ type BackupItem = {
   href: string;
 };
 
-export const works: BackupItem[] = backup.works as BackupItem[];
-export const canvaProjects: BackupItem[] = backup.canvaProjects as BackupItem[];
+export const writtenWorks: BackupItem[] = backup.writtenWorks as BackupItem[];
+export const visualProjects: BackupItem[] = backup.visualProjects as BackupItem[];
