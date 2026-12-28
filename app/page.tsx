@@ -83,13 +83,11 @@ export default function Home() {
 
       {/* On phones there is a line above the panels; on computers only the line between them (see below) */}
       <section className="grid grid-cols-1 md:grid-cols-2 border-t md:border-t-0" style={{ borderColor: "var(--rule)" }}>
-        {/* On phones the bottom padding is 7px more than the top, because the heading font leaves extra room
-            above its capitals; this makes the blue space above and below each panel's content look the same. */}
         {sections.map((s, i) => (
           <Link
             key={s.href}
             href={s.href}
-            className={`group flex flex-col justify-between gap-12 px-6 md:px-12 pt-12 pb-[55px] md:py-16 transition-colors hover:bg-[var(--d-card)] ${
+            className={`group flex flex-col justify-between gap-12 px-6 md:px-12 py-12 md:py-16 transition-colors hover:bg-[var(--d-card)] ${
               i === 0 ? "border-b md:border-b-0 md:border-r" : ""
             }`}
             style={{ borderColor: "var(--rule)" }}
