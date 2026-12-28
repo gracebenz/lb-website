@@ -80,8 +80,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Thin lines above and below the two panels */}
-      <section className="grid grid-cols-1 md:grid-cols-2 border-t border-b" style={{ borderColor: "var(--rule)" }}>
+      {/* Thin lines above and below the two panels. The -1px bottom margin lets the footer's own line
+          sit exactly on top of the bottom line when they meet, so there is only ever one thin line. */}
+      <section className="grid grid-cols-1 md:grid-cols-2 border-t border-b mb-[-1px]" style={{ borderColor: "var(--rule)" }}>
         {sections.map((s, i) => (
           <Link
             key={s.href}
