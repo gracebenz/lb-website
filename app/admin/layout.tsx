@@ -1,4 +1,4 @@
-import Link from "next/link";
+import AdminNavLink from "./AdminNavLink";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -10,9 +10,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <span className="text-xs tracking-widest uppercase font-medium" style={{ color: "var(--ink-mid)" }}>
           Admin
         </span>
-        <Link href="/admin/works" className="text-xs tracking-widest uppercase hover:opacity-70">Written Works</Link>
-        <Link href="/admin/projects" className="text-xs tracking-widest uppercase hover:opacity-70">Visual Projects</Link>
-        <Link href="/admin/resume" className="text-xs tracking-widest uppercase hover:opacity-70">Resume</Link>
+        <AdminNavLink href="/admin/works" label="Written Works" />
+        <AdminNavLink href="/admin/projects" label="Visual Projects" also={["/admin/canva"]} />
+        <AdminNavLink href="/admin/resume" label="Resume" />
         <form action="/api/admin/logout" method="POST" className="ml-auto">
           <button
             type="submit"
