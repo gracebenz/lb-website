@@ -30,7 +30,7 @@ export function SiteHeader() {
       style={{ borderColor: "var(--rule)", fontFamily: "var(--font-body)" }}
     >
       <div className="flex items-center gap-6">
-        <Link href="/" className="tracking-[0.2em] uppercase font-bold" style={{ fontSize: "0.75rem", color: "var(--ink)" }}>
+        <Link href="/" className="tracking-[0.2em] uppercase font-bold transition-opacity hover:opacity-70" style={{ fontSize: "0.75rem", color: "var(--ink)" }}>
           Lian Benz
         </Link>
         {navLink("/works", "Written Works")}
