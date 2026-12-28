@@ -96,10 +96,11 @@ export default function Home() {
             >
               {s.title}
             </h2>
-            <div className="flex items-end justify-between gap-6">
+            {/* Triangle is lined up with the middle of the description line */}
+            <div className="flex items-center justify-between gap-6">
               {/* Grows a little on hover, together with the heading and the triangle */}
               <p
-                className="text-[0.8125rem] md:text-sm tracking-[0.25em] uppercase transition-transform duration-200 origin-left group-hover:scale-[1.03]"
+                className="btn-label text-[0.8125rem] md:text-sm tracking-[0.25em] uppercase transition-transform duration-200 origin-left group-hover:scale-[1.03]"
                 style={{ fontFamily: "var(--font-body)", color: "var(--ink-mid)" }}
               >
                 {s.blurb}
