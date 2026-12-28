@@ -99,7 +99,7 @@ export default function Home() {
             <div className="flex items-end justify-between gap-6">
               {/* Grows a little on hover, together with the heading and the triangle */}
               <p
-                className="text-xs tracking-[0.25em] uppercase transition-transform duration-200 origin-left group-hover:scale-[1.03]"
+                className="text-[0.8125rem] md:text-sm tracking-[0.25em] uppercase transition-transform duration-200 origin-left group-hover:scale-[1.03]"
                 style={{ fontFamily: "var(--font-body)", color: "var(--ink-mid)" }}
               >
                 {s.blurb}
@@ -108,7 +108,7 @@ export default function Home() {
               <svg
                 aria-hidden="true"
                 viewBox="0 0 12 14"
-                className="w-7 h-8 md:w-[2.125rem] md:h-10 shrink-0 transition-transform duration-200 group-hover:translate-x-2"
+                className="w-7 h-8 md:w-[2.125rem] md:h-10 mr-2 md:mr-3 shrink-0 transition-transform duration-200 group-hover:translate-x-2"
               >
                 <path d="M1 1 11 7 1 13Z" fill="var(--d-orange)" />
               </svg>
