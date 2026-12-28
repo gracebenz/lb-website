@@ -80,8 +80,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* No lines above or below the panels; only the line between them (see below) */}
-      <section className="grid grid-cols-1 md:grid-cols-2">
+      {/* On phones there is a line above the panels; on computers only the line between them (see below) */}
+      <section className="grid grid-cols-1 md:grid-cols-2 border-t md:border-t-0" style={{ borderColor: "var(--rule)" }}>
         {sections.map((s, i) => (
           <Link
             key={s.href}
