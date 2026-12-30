@@ -1,7 +1,7 @@
 import { supabaseAdmin } from "./supabase";
 import { getWorks } from "./works";
 import { getCanvaProjects } from "./canva";
-import { RESUME_BUCKET, RESUME_PATH } from "./resume";
+import { RESUME_BUCKET, RESUME_PATH, OLD_RESUME_PATH } from "./resume";
 
 // Finds files in the site's own storage folder (the "lian-pdfs" bucket) that the site no longer uses,
 // for the Storage tab in the admin page. Only this one bucket is ever looked at or changed.
@@ -38,7 +38,7 @@ async function listAll(prefix = ""): Promise<Omit<StoredFile, "url">[]> {
 async function usedPaths(): Promise<Set<string>> {
   const [works, projects] = await Promise.all([getWorks(), getCanvaProjects()]);
   const marker = `/storage/v1/object/public/${BUCKET}/`;
-  const used = new Set<string>([RESUME_PATH]);
+  const used = new Set<string>([RESUME_PATH, OLD_RESUME_PATH]);
   for (const href of [...works.map((w) => w.href), ...projects.map((p) => p.href)]) {
     if (href && href.includes(marker)) {
       used.add(decodeURIComponent(href.split(marker)[1].split("?")[0]));

@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import { supabaseAdmin } from "@/lib/supabase";
 import { setPdfTitle } from "@/lib/pdf-title";
+import { paperTabTitle, paperDownloadName } from "@/lib/pdf-names";
 
 export async function POST(request: Request) {
   const denied = await requireAdmin(request);
@@ -13,11 +14,13 @@ export async function POST(request: Request) {
   }
 
   const bytes = await file.arrayBuffer();
-  // Name the PDF after the title typed in the admin page, so it opens with that title.
+  // Name the PDF after the title typed in the admin page:
+  // it opens as "Title — Lian Benz" and downloads as "Title - Lian Benz.pdf".
   const title = String(form.get("title") ?? "");
   const author = String(form.get("author") ?? "");
-  const buffer = setPdfTitle(Buffer.from(bytes), title, author);
-  const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+  const buffer = setPdfTitle(Buffer.from(bytes), paperTabTitle(title), author);
+  // Each upload gets its own folder (named by the time), so the file itself can carry the nice name.
+  const filename = `${Date.now()}/${paperDownloadName(title)}`;
 
   const { error } = await supabaseAdmin.storage
     .from("lian-pdfs")
@@ -28,5 +31,5 @@ export async function POST(request: Request) {
   }
 
   const { data } = supabaseAdmin.storage.from("lian-pdfs").getPublicUrl(filename);
-  return Response.json({ ok: true, url: data.publicUrl });
+  return Response.json({ ok: true, url: data.publicUrl.replace(/ /g, "%20") });
 }

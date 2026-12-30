@@ -40,10 +40,11 @@ async function localize(items) {
   for (const item of items) {
     const href = item.href ?? "";
     if (href.includes(STORAGE_MARKER)) {
-      const name = decodeURIComponent(href.split("?")[0].split("/").pop()).replace(/[^a-zA-Z0-9._-]/g, "_");
+      // Keep the nice name ("Title - Lian Benz.pdf") so backup copies download with it too.
+      const name = decodeURIComponent(href.split("?")[0].split("/").pop()).replace(/[^a-zA-Z0-9 .,()_-]/g, "_");
       try {
         await download(href, path.join(FILES_DIR, name));
-        out.push({ ...item, href: `/backup-files/${name}` });
+        out.push({ ...item, href: `/backup-files/${encodeURIComponent(name)}` });
         continue;
       } catch (err) {
         console.log("Could not copy a PDF, keeping its online link:", err.message);
