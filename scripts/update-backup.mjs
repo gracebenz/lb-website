@@ -39,11 +39,14 @@ async function localize(items) {
   const out = [];
   for (const item of items) {
     const href = item.href ?? "";
-    if (href.includes(STORAGE_MARKER)) {
+    // Papers at a clean address (/papers/universal-basic-income) are fetched through the live site.
+    const isPaperPage = href.startsWith("/papers/");
+    if (href.includes(STORAGE_MARKER) || isPaperPage) {
       // Keep the nice name ("Title - Lian Benz.pdf") so backup copies download with it too.
-      const name = decodeURIComponent(href.split("?")[0].split("/").pop()).replace(/[^a-zA-Z0-9 .,()_-]/g, "_");
+      const raw = isPaperPage ? `${href.split(/[?#]/)[0].split("/").pop()}.pdf` : href.split("?")[0].split("/").pop();
+      const name = decodeURIComponent(raw).replace(/[^a-zA-Z0-9 .,()_-]/g, "_");
       try {
-        await download(href, path.join(FILES_DIR, name));
+        await download(isPaperPage ? `${SITE}${href}` : href, path.join(FILES_DIR, name));
         out.push({ ...item, href: `/backup-files/${encodeURIComponent(name)}` });
         continue;
       } catch (err) {

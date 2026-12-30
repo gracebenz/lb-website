@@ -2,6 +2,7 @@ import { supabaseAdmin } from "./supabase";
 import { getWorks } from "./works";
 import { getCanvaProjects } from "./canva";
 import { RESUME_BUCKET, RESUME_PATH, OLD_RESUME_PATH } from "./resume";
+import { PAPERS_FOLDER, PAPERS_PATH } from "./pdf-names";
 
 // Finds files in the site's own storage folder (the "lian-pdfs" bucket) that the site no longer uses,
 // for the Storage tab in the admin page. Only this one bucket is ever looked at or changed.
@@ -42,6 +43,9 @@ async function usedPaths(): Promise<Set<string>> {
   for (const href of [...works.map((w) => w.href), ...projects.map((p) => p.href)]) {
     if (href && href.includes(marker)) {
       used.add(decodeURIComponent(href.split(marker)[1].split("?")[0]));
+    } else if (href && href.startsWith(`${PAPERS_PATH}/`)) {
+      // A clean address like /papers/universal-basic-income is the file papers/universal-basic-income.pdf.
+      used.add(`${PAPERS_FOLDER}/${href.slice(PAPERS_PATH.length + 1).split(/[?#]/)[0]}.pdf`);
     }
   }
   return used;
