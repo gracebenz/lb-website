@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import { supabaseAdmin } from "@/lib/supabase";
 import { getResumeInfo, RESUME_BUCKET, RESUME_PATH } from "@/lib/resume";
+import { setPdfTitle } from "@/lib/pdf-title";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,8 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "Please choose a PDF file" }, { status: 400 });
   }
 
-  const buffer = Buffer.from(await file.arrayBuffer());
+  // Every uploaded resume opens with the title "Lian Benz Resume", whatever the file was called.
+  const buffer = setPdfTitle(Buffer.from(await file.arrayBuffer()), "Lian Benz Resume", "Lian Benz");
   const { error } = await supabaseAdmin.storage.from(RESUME_BUCKET).upload(RESUME_PATH, buffer, {
     contentType: "application/pdf",
     upsert: true, // replace the previous resume
