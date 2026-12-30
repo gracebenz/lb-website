@@ -1,5 +1,6 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import { supabaseAdmin } from "@/lib/supabase";
+import { setPdfTitle } from "@/lib/pdf-title";
 
 export async function POST(request: Request) {
   const denied = await requireAdmin(request);
@@ -12,7 +13,10 @@ export async function POST(request: Request) {
   }
 
   const bytes = await file.arrayBuffer();
-  const buffer = Buffer.from(bytes);
+  // Name the PDF after the title typed in the admin page, so it opens with that title.
+  const title = String(form.get("title") ?? "");
+  const author = String(form.get("author") ?? "");
+  const buffer = setPdfTitle(Buffer.from(bytes), title, author);
   const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
 
   const { error } = await supabaseAdmin.storage
