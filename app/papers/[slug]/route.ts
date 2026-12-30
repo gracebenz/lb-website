@@ -1,7 +1,7 @@
 import { supabaseAdmin } from "@/lib/supabase";
 import { getWorks } from "@/lib/works";
 import { getCanvaProjects } from "@/lib/canva";
-import { isPaperSlug, paperDownloadName, PAPERS_FOLDER, PAPERS_PATH } from "@/lib/pdf-names";
+import { isPaperSlug, paperDownloadName, inlinePdfDisposition, splitSlug, PAPERS_FOLDER, PAPERS_PATH } from "@/lib/pdf-names";
 
 // lianbenz.com/papers/<short-name> shows a paper uploaded from the admin page.
 // The PDF itself is kept in storage; this page passes it along, so visitors only ever
@@ -30,12 +30,19 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
     fetch(data.publicUrl, { headers: range ? { range } : {}, cache: "no-store" }),
     downloadName(slug),
   ]);
-  if (!upstream.ok || !upstream.body) return new Response("Not found", { status: 404 });
+  if (!upstream.ok || !upstream.body) {
+    // An address ending in -2, -3… whose paper was later renamed back to the plain address
+    // (after the older copy was deleted in the Storage tab) still works: send it on.
+    const { base, n } = splitSlug(slug);
+    if (n > 1) return Response.redirect(new URL(`${PAPERS_PATH}/${base}`, request.url), 307);
+    return new Response("Not found", { status: 404 });
+  }
 
   const headers = new Headers({
     "content-type": "application/pdf",
-    "content-disposition": `inline; filename="${name.replace(/"/g, "")}"`,
-    "cache-control": "public, max-age=300, s-maxage=3600",
+    "content-disposition": inlinePdfDisposition(name),
+    // Not kept on Vercel's servers, so a renamed or replaced paper shows up right away.
+    "cache-control": "public, max-age=60",
   });
   for (const h of ["content-length", "content-range", "accept-ranges", "last-modified", "etag"]) {
     const v = upstream.headers.get(h);

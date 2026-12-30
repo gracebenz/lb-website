@@ -1,8 +1,8 @@
 import { supabaseAdmin } from "./supabase";
-import { getWorks } from "./works";
-import { getCanvaProjects } from "./canva";
+import { getWorks, updateWork } from "./works";
+import { getCanvaProjects, updateCanvaProject } from "./canva";
 import { RESUME_BUCKET, RESUME_PATH, OLD_RESUME_PATH } from "./resume";
-import { PAPERS_FOLDER, PAPERS_PATH } from "./pdf-names";
+import { PAPERS_FOLDER, PAPERS_PATH, splitSlug, joinSlug, paperSlug } from "./pdf-names";
 
 // Finds files in the site's own storage folder (the "lian-pdfs" bucket) that the site no longer uses,
 // for the Storage tab in the admin page. Only this one bucket is ever looked at or changed.
@@ -69,4 +69,48 @@ export async function deleteUnusedFile(path: string): Promise<void> {
   }
   const { error } = await supabaseAdmin.storage.from(BUCKET).remove([path]);
   if (error) throw new Error(error.message);
+  await fillGap(path).catch(() => {}); // the delete itself already worked
+}
+
+// When an older paper is deleted, e.g. papers/universal-basic-income.pdf, a newer copy that had
+// to take the address universal-basic-income-2 moves back to the plain address, and its entry
+// in Written Works or Visual Projects is updated to match. (The -2 address keeps working too.)
+async function fillGap(deletedPath: string): Promise<void> {
+  const m = new RegExp(`^${PAPERS_FOLDER}/([a-z0-9-]+)\\.pdf$`).exec(deletedPath);
+  if (!m) return;
+  const { base, n: freed } = splitSlug(m[1]);
+
+  const [works, projects] = await Promise.all([getWorks(), getCanvaProjects()]);
+  const entries = [
+    ...works.map((e) => ({ id: e.id, title: e.title, href: e.href, update: updateWork })),
+    ...projects.map((e) => ({ id: e.id, title: e.title, href: e.href, update: updateCanvaProject })),
+  ];
+  // The in-use copy with the lowest number above the one that was freed.
+  let best: { n: number; slug: string; entries: typeof entries } | null = null;
+  for (const e of entries) {
+    if (!e.href?.startsWith(`${PAPERS_PATH}/`)) continue;
+    const slug = e.href.slice(PAPERS_PATH.length + 1).split(/[?#]/)[0];
+    const s = splitSlug(slug);
+    if (s.base !== base || s.n <= freed) continue;
+    // Only a copy of a paper with this same title (so "COVID-19" is never mistaken for copy 19 of "COVID").
+    if (paperSlug(e.title ?? "") !== base) continue;
+    if (!best || s.n < best.n) best = { n: s.n, slug, entries: [] };
+    if (best.slug === slug) best.entries.push(e);
+  }
+  if (!best) return;
+
+  const from = `${PAPERS_FOLDER}/${best.slug}.pdf`;
+  const toSlug = joinSlug(base, freed);
+  const to = `${PAPERS_FOLDER}/${toSlug}.pdf`;
+  const { error } = await supabaseAdmin.storage.from(BUCKET).move(from, to);
+  if (error) return; // leave everything as it was
+
+  for (const e of best.entries) {
+    const res = await e.update(e.id, { href: `${PAPERS_PATH}/${toSlug}` });
+    if (res.error) {
+      // Couldn't update the entry: put the file back so its link keeps working.
+      await supabaseAdmin.storage.from(BUCKET).move(to, from);
+      return;
+    }
+  }
 }

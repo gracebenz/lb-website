@@ -44,7 +44,7 @@ async function localize(items) {
     if (href.includes(STORAGE_MARKER) || isPaperPage) {
       // Keep the nice name ("Title - Lian Benz.pdf") so backup copies download with it too.
       const raw = isPaperPage ? `${href.split(/[?#]/)[0].split("/").pop()}.pdf` : href.split("?")[0].split("/").pop();
-      const name = decodeURIComponent(raw).replace(/[^a-zA-Z0-9 .,()_-]/g, "_");
+      const name = decodeURIComponent(raw).replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_");
       try {
         await download(isPaperPage ? `${SITE}${href}` : href, path.join(FILES_DIR, name));
         out.push({ ...item, href: `/backup-files/${encodeURIComponent(name)}` });

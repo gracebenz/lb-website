@@ -1,7 +1,7 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import { supabaseAdmin } from "@/lib/supabase";
 import { setPdfTitle } from "@/lib/pdf-title";
-import { paperTabTitle, paperSlug, PAPERS_FOLDER, PAPERS_PATH } from "@/lib/pdf-names";
+import { paperTabTitle, paperSlug, joinSlug, PAPERS_FOLDER, PAPERS_PATH } from "@/lib/pdf-names";
 
 export async function POST(request: Request) {
   const denied = await requireAdmin(request);
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   // it becomes universal-basic-income-2, -3 and so on, so an existing PDF is never overwritten.
   const base = paperSlug(title);
   for (let n = 1; n <= 50; n++) {
-    const slug = n === 1 ? base : `${base}-${n}`;
+    const slug = joinSlug(base, n);
     const { error } = await supabaseAdmin.storage
       .from("lian-pdfs")
       .upload(`${PAPERS_FOLDER}/${slug}.pdf`, buffer, { contentType: "application/pdf", upsert: false });
