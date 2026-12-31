@@ -1,6 +1,6 @@
 {
   "note": "Backup copy of the site's content, refreshed automatically once a day. Do not edit by hand.",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "writtenWorks": [
     {
       "title": "Ghost Daughters and Bar Girls",
@@ -46,6 +46,15 @@
       "date": "May 2026",
       "description": "A comparison of two hastily drawn borders, the partition of India and Pakistan and the division of Korea, tracing their human and economic toll and the unexpected rise of the Korean DMZ as a wildlife refuge.",
       "href": "/imposed-borders.pdf"
+    },
+    {
+      "title": "Test: Trails & Circuits",
+      "subtitle": "Test 1",
+      "author": "Lian",
+      "venue": "Avenues",
+      "date": "May 2023",
+      "description": "",
+      "href": "/backup-files/test-trails-and-circuits-3.pdf"
     }
   ],
   "visualProjects": [
